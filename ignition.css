@@ -1,0 +1,613 @@
+/*
+  Ignition: keywords set in weight.
+  Shared chrome (header, nav, footer, buttons) comes from styles.css.
+  One grape field holds a short, mixed list. Weight says how much time a word
+  takes; colour says which topic it belongs to. The folder tabs on the
+  field's top edge are the colour key, and each one lights its topic.
+*/
+
+@font-face {
+  font-display: swap;
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 200 1000;
+  src: url("./assets/fonts/nunito-var-latin.woff2") format("woff2");
+}
+
+.ignition-page {
+  --ig-ink: #1d1433;
+  --ig-muted: #54476b;
+  --ig-cream: #fff6e0;
+  --ig-pink: #c8006a;
+  --ig-grape: #6a35e8;
+  /* Topic colours: each clears 3:1 on grape (large text) and 10:1 behind ink. */
+  --ig-sun: #ffd43b;
+  --ig-sky: #a9d0ff;
+  --ig-coral: #ffa486;
+  --ig-mint: #5ff0c8;
+  --ig-bubble: #ffb8e0;
+  --ig-lime: #d9ff47;
+  --ig-round: "Nunito", ui-rounded, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ig-word-size: clamp(2.2rem, 6vw, 5.4rem);
+  --ig-slab: clamp(1.75rem, 4vw, 3.25rem);
+  --ig-tab-r: clamp(1.1rem, 2.4vw, 1.85rem);
+  --ig-gutter: max(1.25rem, calc((100vw - var(--max)) / 2));
+}
+
+html:has(> body.ignition-page) {
+  scrollbar-color: #6a35e8 #f2f0e8;
+}
+
+.ignition-page ::selection {
+  background: var(--ig-sun);
+  color: var(--ig-ink);
+}
+
+.ignition-page .ig-field ::selection {
+  background: var(--ig-cream);
+  color: var(--ig-grape);
+}
+
+.ignition-page main :focus-visible,
+.ig-motion:focus-visible {
+  border-radius: 0.5rem;
+  outline: 3px solid var(--ig-pink);
+  outline-offset: 4px;
+}
+
+.ig-sr {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Weight scale: data-weight 1-5 maps to these, with or without JS. */
+.ignition-page [data-weight="1"] { font-weight: 200; }
+.ignition-page [data-weight="2"] { font-weight: 360; }
+.ignition-page [data-weight="3"] { font-weight: 560; }
+.ignition-page [data-weight="4"] { font-weight: 780; }
+.ignition-page [data-weight="5"] { font-weight: 980; }
+
+/* Split letters, built by ignition.js. */
+.ig-glyphs {
+  column-gap: 0.3em;
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.ig-part {
+  contain: layout;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* A keyword that fits on one line is locked as a whole and never wraps inside. */
+.ig-glyphs.is-measuring,
+.ig-glyphs.is-locked {
+  flex-wrap: nowrap;
+}
+
+.ig-glyphs.is-locked {
+  contain: layout;
+}
+
+/* Hold words back until the letters are split and the face has loaded.
+   If the script never runs, they appear anyway. */
+.ig-pending [data-ig-split] {
+  animation: ig-failsafe 0s linear 2.6s forwards;
+  opacity: 0;
+}
+
+@keyframes ig-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hero */
+.ig-hero {
+  padding: clamp(2.25rem, 6vw, 5rem) var(--ig-gutter) clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.ig-hero__inner {
+  display: grid;
+  gap: clamp(1.5rem, 3.2vw, 2.75rem);
+  margin: 0 auto;
+  max-width: var(--max);
+}
+
+.ig-title {
+  color: var(--ig-ink);
+  font-family: var(--ig-round);
+  font-size: clamp(4.25rem, 18vw, 15rem);
+  letter-spacing: -0.035em;
+  line-height: 0.84;
+  margin: 0 0 0 -0.04em;
+}
+
+.ig-title .ig-l,
+.ig-close__title .ig-l {
+  color: color-mix(in oklab, var(--ig-ink), var(--ig-pink) calc(var(--h, 0) * 100%));
+}
+
+.ig-hero__aside {
+  align-items: end;
+  column-gap: clamp(2rem, 6vw, 6rem);
+  display: grid;
+  grid-template-areas:
+    "lede scale"
+    "hint scale"
+    "meta scale";
+  grid-template-columns: minmax(0, 36rem) minmax(16rem, 1fr);
+  row-gap: 0.85rem;
+}
+
+.ig-lede {
+  color: var(--ig-ink);
+  font-family: var(--ig-round);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 650;
+  grid-area: lede;
+  line-height: 1.42;
+  margin: 0;
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.ig-hint,
+.ig-meta {
+  color: var(--ig-muted);
+  font-family: var(--ig-round);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 44ch;
+}
+
+.ig-hint {
+  grid-area: hint;
+}
+
+.ig-meta {
+  font-size: 0.9rem;
+  grid-area: meta;
+}
+
+.ig-hint__touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .ig-hint__pointer {
+    display: none;
+  }
+
+  .ig-hint__touch {
+    display: inline;
+  }
+}
+
+.ig-scale {
+  align-self: end;
+  grid-area: scale;
+  justify-self: end;
+  margin: 0;
+  max-width: 26rem;
+  width: 100%;
+}
+
+.ig-scale__steps {
+  align-items: baseline;
+  border-bottom: 3px solid var(--ig-ink);
+  color: var(--ig-ink);
+  display: flex;
+  font-family: var(--ig-round);
+  font-size: clamp(2.1rem, 3.4vw, 2.85rem);
+  justify-content: space-between;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  padding-bottom: 0.6rem;
+}
+
+.ig-scale__caption {
+  color: var(--ig-muted);
+  display: flex;
+  font-family: var(--ig-round);
+  font-size: 0.88rem;
+  font-weight: 800;
+  justify-content: space-between;
+  margin-top: 0.55rem;
+}
+
+/* Key: one row of folder tabs on the field's top edge, each overlapping the
+   one before like cards. They share the width when there is room; on a
+   narrow screen they keep their natural width and the row scrolls sideways. */
+.ig-key {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  padding: 0.6rem var(--ig-gutter) 0;
+  scroll-padding-inline: var(--ig-gutter);
+  scrollbar-width: none;
+}
+
+.ig-key::-webkit-scrollbar {
+  display: none;
+}
+
+.ig-tab {
+  --tab-bg: var(--ig-sun);
+  appearance: none;
+  background: var(--tab-bg);
+  border: 0;
+  border-radius: var(--ig-tab-r) var(--ig-tab-r) 0 0;
+  color: var(--ig-ink);
+  cursor: pointer;
+  flex: 1 0 0;
+  font: inherit;
+  margin: 0 0 0 calc(var(--ig-tab-r) * -1);
+  min-width: max-content;
+  padding: 0.9rem calc(0.9rem + var(--ig-tab-r)) calc(0.9rem + var(--ig-tab-r)) 1rem;
+  position: relative;
+  text-align: left;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ig-tab:first-child {
+  margin-left: 0;
+}
+
+.ig-tab:last-child {
+  padding-right: 1rem;
+}
+
+.ig-tab--application { --tab-bg: var(--ig-sun); }
+.ig-tab--model { --tab-bg: var(--ig-sky); }
+.ig-tab--systems { --tab-bg: var(--ig-coral); }
+.ig-tab--interface { --tab-bg: var(--ig-mint); }
+.ig-tab--open { --tab-bg: var(--ig-bubble); }
+.ig-tab--play { --tab-bg: var(--ig-lime); }
+
+.ig-tab.is-lit {
+  transform: translateY(-0.45rem);
+}
+
+.ig-tab__label {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-family: var(--ig-round);
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+
+.ig-tab__dot {
+  border: 2.5px solid currentColor;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  height: 1.05rem;
+  transition:
+    background 180ms ease,
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  width: 1.05rem;
+}
+
+.ig-tab[aria-pressed="true"] .ig-tab__dot {
+  background: currentColor;
+  transform: scale(1.12);
+}
+
+.ig-tab__name {
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-weight: 760;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  transition: font-weight 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ig-tab.is-lit .ig-tab__name,
+.ig-tab[aria-pressed="true"] .ig-tab__name {
+  font-weight: 1000;
+}
+
+.ignition-page main .ig-tab:focus-visible {
+  border-radius: var(--ig-tab-r) var(--ig-tab-r) 0 0;
+  outline: none;
+}
+
+.ig-tab:focus-visible .ig-tab__label {
+  outline: 3px solid var(--ig-ink);
+  outline-offset: 0.35rem;
+}
+
+/* Field: one grape slab, laid over the tabs' feet. */
+.ig-field {
+  background: var(--ig-grape);
+  border-radius: var(--ig-slab);
+  color: var(--ig-cream);
+  margin-top: calc(var(--ig-tab-r) * -1);
+  z-index: 1;
+  padding: clamp(1.75rem, 3.6vw, 3rem) var(--ig-gutter) clamp(2.75rem, 5.5vw, 4.75rem);
+  position: relative;
+}
+
+.ig-field__inner {
+  margin: 0 auto;
+  max-width: var(--max);
+}
+
+.ig-field__head {
+  align-items: baseline;
+  border-bottom: 2px solid currentColor;
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--ig-round);
+  gap: 0.35rem 1.25rem;
+  justify-content: space-between;
+  margin-bottom: clamp(1.4rem, 3vw, 2.5rem);
+  padding-bottom: 0.85rem;
+}
+
+.ig-field__head h2 {
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+  font-weight: 900;
+  letter-spacing: -0.012em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.ig-field__head p {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.45;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.ig-field__head p strong {
+  font-weight: 950;
+}
+
+/* Set as one centred poster, not a list. */
+.ig-words {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--ig-round);
+  font-size: var(--ig-word-size);
+  gap: 0.04em 0.42em;
+  justify-content: center;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  list-style: none;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.ig-words li {
+  max-width: 100%;
+}
+
+/* Each word sits centred in its locked box, so it swells and thins from
+   the middle and the centred lines stay true. */
+.ig-words .ig-glyphs {
+  justify-content: center;
+}
+
+.ig-words .ig-part {
+  text-align: center;
+}
+
+.ig-words [data-topic="application"] { color: var(--ig-sun); }
+.ig-words [data-topic="model"] { color: var(--ig-sky); }
+.ig-words [data-topic="systems"] { color: var(--ig-coral); }
+.ig-words [data-topic="interface"] { color: var(--ig-mint); }
+.ig-words [data-topic="open"] { color: var(--ig-bubble); }
+.ig-words [data-topic="play"] { color: var(--ig-lime); }
+
+/* Close */
+.ig-close {
+  padding: clamp(4rem, 9vw, 7.5rem) var(--ig-gutter) clamp(4.5rem, 9vw, 7rem);
+}
+
+.ig-close__inner {
+  margin: 0 auto;
+  max-width: var(--max);
+}
+
+.ig-close__title {
+  color: var(--ig-ink);
+  font-family: var(--ig-round);
+  font-size: clamp(2.6rem, 6.6vw, 5.5rem);
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  margin: 0 0 1.4rem;
+  max-width: 11em;
+}
+
+.ig-close__lede {
+  color: var(--ig-ink);
+  font-family: var(--ig-round);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-weight: 650;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+
+.ig-actions {
+  margin-top: 2rem;
+}
+
+.ignition-page .button {
+  border-radius: 999px;
+  border-width: 2px;
+  font-family: var(--ig-round);
+  font-size: 1rem;
+  font-weight: 850;
+  padding: 0.85rem 1.45rem;
+}
+
+.ignition-page .button.primary {
+  background: var(--ig-ink);
+  border-color: var(--ig-ink);
+  color: var(--ig-sun);
+}
+
+.ignition-page .button.secondary {
+  background: transparent;
+  border-color: var(--ig-ink);
+  color: var(--ig-ink);
+}
+
+.ignition-page .button.primary:hover,
+.ignition-page .button.primary:focus-visible {
+  background: var(--ig-pink);
+  border-color: var(--ig-pink);
+  color: #fff;
+}
+
+.ignition-page .button.secondary:hover,
+.ignition-page .button.secondary:focus-visible {
+  background: var(--ig-sun);
+}
+
+/* Motion control */
+.ig-motion {
+  align-items: center;
+  background: var(--ig-cream);
+  border: 2px solid var(--ig-ink);
+  border-radius: 999px;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  box-shadow: 0 12px 28px -10px rgba(29, 20, 51, 0.45);
+  color: var(--ig-ink);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--ig-round);
+  font-size: 0.92rem;
+  font-weight: 850;
+  gap: 0.5rem;
+  line-height: 1;
+  padding: 0.65rem 1.05rem 0.65rem 0.85rem;
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  transition:
+    background 160ms ease,
+    opacity 200ms ease,
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+  z-index: 15;
+}
+
+.ig-motion[hidden] {
+  display: none;
+}
+
+.ig-motion.is-tucked {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    visibility 0s linear 160ms;
+  visibility: hidden;
+}
+
+.ig-motion:hover {
+  background: var(--ig-sun);
+}
+
+.ig-motion:active {
+  transform: scale(0.96);
+}
+
+.ig-motion__icon {
+  fill: currentColor;
+  flex: 0 0 auto;
+  height: 1.05rem;
+  width: 1.05rem;
+}
+
+.ig-motion__icon--play,
+.ig-motion.is-paused .ig-motion__icon--pause {
+  display: none;
+}
+
+.ig-motion.is-paused .ig-motion__icon--play {
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .ig-hero__aside {
+    align-items: start;
+    grid-template-areas:
+      "lede"
+      "scale"
+      "hint"
+      "meta";
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.1rem;
+  }
+
+  .ig-scale {
+    justify-self: start;
+    margin: 0.4rem 0 0.2rem;
+    max-width: 24rem;
+  }
+
+  .ig-field__head {
+    display: grid;
+  }
+}
+
+@media (max-width: 620px) {
+  .ig-tab {
+    padding-bottom: calc(0.8rem + var(--ig-tab-r));
+    padding-top: 0.8rem;
+  }
+
+  .ig-tab__dot {
+    height: 0.95rem;
+    width: 0.95rem;
+  }
+
+  /* Hold two lines so a topic note never shifts the words below. */
+  .ig-field__head p {
+    min-height: 2.9em;
+  }
+
+  .ig-motion {
+    font-size: 0.86rem;
+    padding: 0.6rem 0.9rem 0.6rem 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ig-tab,
+  .ig-tab__dot,
+  .ig-tab__name {
+    transition: none;
+  }
+
+  .ig-tab.is-lit {
+    transform: none;
+  }
+
+  .ig-hint__pointer-spark {
+    display: none;
+  }
+
+  .ig-hint__touch {
+    display: none !important;
+  }
+}
