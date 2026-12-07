@@ -1443,28 +1443,55 @@ h3 {
 }
 
 [data-wt-glow] .wt-l {
-  color: color-mix(in oklab, currentColor, var(--wt-glow, #c8006a) calc(var(--wt-h, 0) * 100%));
+  color: color-mix(in oklab, currentColor, var(--wt-glow, var(--rust)) calc(var(--wt-h, 0) * 100%));
 }
 
-/* Footer: a sun slab signed off in weight. "Proudly" rests at a hairline,
-   "Lions" at full black; letters ignite as the footer comes into view and
-   swell, blushing pink, under the pointer. */
+/* Footer: the mustard band and its rust lattice, signed off in weight.
+   "Proudly" rests at a hairline in the band's brown, "Lions" at full black in
+   slate; letters ignite as the footer comes into view and swell, warming to
+   brown, under the pointer. */
 .site-footer {
-  --footer-sun: #ffd43b;
-  --footer-ink: #1d1433;
-  --footer-muted: #4a3d62;
-  --footer-grape: #6a35e8;
-  --footer-r: clamp(1.5rem, 3.5vw, 2.75rem);
-  background: var(--footer-sun);
-  border-radius: var(--footer-r) var(--footer-r) 0 0;
-  color: var(--footer-ink);
-  font-family: "Nunito", ui-rounded, ui-sans-serif, system-ui, -apple-system, sans-serif;
-  /* Laid over the last section's foot, so the corners show its colour. */
-  margin: calc(var(--footer-r) * -1) 0 0;
+  --footer-band: #e6bd62;
+  --footer-ink: #173640;
+  --footer-muted: rgba(23, 54, 64, 0.78);
+  --footer-brown: #7e3d2b;
+  --wt-glow: var(--footer-brown);
+  background: var(--footer-band);
+  color: var(--footer-muted);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  isolation: isolate;
+  margin: 0;
   max-width: none;
-  padding: clamp(2rem, 4.5vw, 3.5rem) max(1.25rem, calc((100vw - var(--max)) / 2)) clamp(1.1rem, 2.2vw, 1.6rem);
+  overflow: hidden;
+  padding: clamp(1.75rem, 4vw, 3rem) max(1.25rem, calc((100vw - var(--max)) / 2 + 1.25rem)) clamp(1rem, 2vw, 1.4rem);
   position: relative;
-  z-index: 2;
+  z-index: 1;
+}
+
+.site-footer::before {
+  background:
+    repeating-linear-gradient(
+      30deg,
+      transparent 0 35px,
+      rgba(126, 61, 43, 0.12) 36px 37px
+    ),
+    repeating-linear-gradient(
+      150deg,
+      transparent 0 35px,
+      rgba(126, 61, 43, 0.12) 36px 37px
+    );
+  content: "";
+  inset: -25%;
+  opacity: 0.55;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
 }
 
 .site-footer p {
@@ -1473,18 +1500,19 @@ h3 {
 
 .site-footer ::selection {
   background: var(--footer-ink);
-  color: var(--footer-sun);
+  color: var(--footer-band);
 }
 
 .footer-slogan {
+  font-family: "Nunito", ui-rounded, ui-sans-serif, system-ui, -apple-system, sans-serif;
   font-size: clamp(3rem, 8.6vw, 6rem);
   letter-spacing: -0.035em;
   line-height: 0.92;
-  margin: 0 0 clamp(1.5rem, 3.5vw, 2.5rem) -0.04em;
+  margin: 0 0 clamp(1.25rem, 3vw, 2.25rem) -0.04em;
 }
 
 .footer-slogan__soft {
-  color: var(--footer-grape);
+  color: var(--footer-brown);
   font-weight: 300;
 }
 
@@ -1495,7 +1523,7 @@ h3 {
 
 .footer-base {
   align-items: center;
-  border-top: 2px solid var(--footer-ink);
+  border-top: 1px solid rgba(23, 54, 64, 0.32);
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1.5rem;
@@ -1505,16 +1533,9 @@ h3 {
 
 .footer-brand {
   align-items: center;
-  border-radius: 999px;
   color: var(--footer-ink);
   display: inline-flex;
-  font-size: 1rem;
-  font-weight: 900;
   gap: 0.65rem;
-}
-
-.footer-brand strong {
-  font-weight: inherit;
 }
 
 .footer-brand img {
@@ -1526,19 +1547,17 @@ h3 {
 
 .footer-brand:hover strong {
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
 .footer-brand:focus-visible {
-  outline: 3px solid var(--footer-ink);
+  outline: 2px solid var(--footer-ink);
   outline-offset: 4px;
 }
 
 .footer-copyright {
-  color: var(--footer-muted);
-  font-size: 0.9rem;
-  font-weight: 750;
+  font-size: 0.88rem;
 }
 
 .writing-page {
