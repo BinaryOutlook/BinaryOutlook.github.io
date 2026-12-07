@@ -141,7 +141,9 @@
 
   // Lock each word to its width at the most it can rise, in em, so nothing
   // reflows while letters swell. A word that fits on one line is locked whole;
-  // one that wraps is locked word by word.
+  // one that wraps is locked word by word, and each of those boxes gives its
+  // spare room back as a negative end margin, so word gaps look natural at
+  // rest and a swell only spills into the gap (the room is smaller than it).
   function lockWidths() {
     words.forEach((word) => {
       word.glyphs.style.width = "";
@@ -149,8 +151,13 @@
       word.glyphs.classList.add("is-measuring");
       word.parts.forEach((part) => {
         part.style.width = "";
+        part.style.marginInlineEnd = "";
       });
     });
+    letters.forEach((letter) => {
+      letter.element.style.fontWeight = letter.base;
+    });
+    const rests = words.map((word) => word.parts.map((part) => part.getBoundingClientRect().width));
     letters.forEach((letter) => {
       letter.element.style.fontWeight = Math.min(MAX, letter.base + letter.room);
     });
@@ -174,7 +181,10 @@
         word.glyphs.classList.add("is-locked");
       } else {
         word.parts.forEach((part, partIndex) => {
-          part.style.width = `${(reading.parts[partIndex] / reading.size + 0.02).toFixed(3)}em`;
+          const locked = reading.parts[partIndex] / reading.size + 0.02;
+          const spare = locked - rests[index][partIndex] / reading.size;
+          part.style.width = `${locked.toFixed(3)}em`;
+          if (spare > 0) part.style.marginInlineEnd = `${(-spare).toFixed(3)}em`;
         });
       }
     });
@@ -393,18 +403,26 @@
         },
         { rootMargin: "20% 0px 20% 0px" }
       );
+      // Ignite once a scope is well into view: most of it, or a fair share
+      // of the screen. A ratio alone never fires for a scope taller than the
+      // screen, and a margin alone never fires for a short one that only
+      // ever sits low on a tall screen, such as the footer.
       const entrance = new IntersectionObserver(
         (entries) => {
           const now = window.performance.now();
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
+            const enough =
+              entry.intersectionRatio >= 0.6 ||
+              entry.intersectionRect.height >= window.innerHeight * 0.25;
+            if (!enough) return;
             const scope = scopes.get(entry.target);
             if (scope) ignite(scope, now);
             entrance.unobserve(entry.target);
           });
           schedule();
         },
-        { rootMargin: "0px 0px -12% 0px" }
+        { threshold: Array.from({ length: 21 }, (_, step) => step / 20) }
       );
       scopes.forEach((scope) => {
         visibility.observe(scope.element);

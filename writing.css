@@ -18,90 +18,13 @@
   color: var(--writing-accent);
 }
 
-.writing-page .writing-index {
-  margin-inline: auto;
-  max-width: var(--max);
-  padding: clamp(3.5rem, 7vw, 6rem) 1.25rem clamp(4rem, 7vw, 6rem);
-}
-
-.writing-page .writing-index__header {
-  margin-bottom: clamp(2.75rem, 5vw, 4rem);
-}
-
-.writing-page .writing-index__header h1 {
-  font-size: clamp(3.5rem, 9vw, 7rem);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.08;
-  margin-bottom: 1.4rem;
-  max-width: none;
-}
-
-.writing-page .writing-index__intro {
-  color: var(--writing-muted);
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  line-height: 1.5;
-  margin-bottom: 0;
-  max-width: 43ch;
-}
-
-.writing-page .writing-list {
-  border-top: 2px solid var(--writing-ink);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.writing-page .writing-entry {
-  border-bottom: 1px solid var(--writing-rule);
-  display: grid;
-  gap: 1.25rem clamp(2rem, 5vw, 4rem);
-  grid-template-columns: minmax(8rem, 0.24fr) minmax(0, 1fr);
-  padding-block: clamp(2rem, 4vw, 3rem);
-}
-
-.writing-page .writing-entry__meta {
-  color: var(--writing-muted);
-  font-size: 0.86rem;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.5;
-  margin: 0.35rem 0 0;
-}
-
-.writing-page :is(.writing-entry__word-count, .article-word-count) {
+.writing-page .article-word-count {
   display: block;
   font-size: 0.8rem;
   margin-top: 0.3rem;
 }
 
-.writing-page .writing-entry h2 {
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.16;
-  margin-bottom: 1.1rem;
-  max-width: 22ch;
-  text-wrap: balance;
-}
-
-.writing-page .writing-entry h2 a {
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.12em;
-}
-
-.writing-page .writing-entry h2 a:hover {
-  text-decoration-line: underline;
-}
-
-.writing-page .writing-entry__summary {
-  color: var(--writing-muted);
-  font-size: 1.08rem;
-  line-height: 1.65;
-  margin-bottom: 1.35rem;
-  max-width: 58ch;
-}
-
-.writing-page :is(.writing-entry__link, .article-back, .article-footer a) {
+.writing-page :is(.article-back, .article-footer a) {
   color: var(--writing-accent);
   display: inline-block;
   font-size: 0.9rem;
@@ -112,34 +35,363 @@
   text-underline-offset: 0.25em;
 }
 
-.writing-page :is(.writing-entry__link, .article-back, .article-footer a):hover {
+.writing-page :is(.article-back, .article-footer a):hover {
   color: var(--writing-ink);
 }
 
 /* The original animated welcome becomes a closing invitation. */
-.writing-page .writing-endnote {
-  min-height: 34rem;
+/* Writing index, in the Ignition world: the essays set in weight on one grape
+   field. Title weight follows recency (newest heaviest), colour follows topic
+   with the Ignition palette, and the list ignites newest-first as it comes
+   into view (weight-type.js). Articles keep their own reading layout. */
+.writing-index-page {
+  --wi-ink: #1d1433;
+  --wi-muted: #54476b;
+  --wi-cream: #fff6e0;
+  --wi-mist: #e9dcff;
+  --wi-pink: #c8006a;
+  --wi-grape: #6a35e8;
+  --wi-sun: #ffd43b;
+  --wi-sky: #a9d0ff;
+  --wi-coral: #ffa486;
+  --wi-mint: #5ff0c8;
+  --wi-bubble: #ffb8e0;
+  --wi-lime: #d9ff47;
+  --wi-round: "Nunito", ui-rounded, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --wi-slab: clamp(1.75rem, 4vw, 3.25rem);
+  --writing-gold: var(--wi-bubble);
 }
 
-.writing-page .writing-endnote .writing-hello__inner {
-  padding-block: clamp(4rem, 7vw, 6rem);
+.writing-index-page ::selection {
+  background: var(--wi-sun);
+  color: var(--wi-ink);
 }
 
-.writing-page .writing-endnote h2 {
-  color: var(--writing-ink);
-  font-size: clamp(3.6rem, 9vw, 7.5rem);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.06;
-  margin-bottom: 1.75rem;
-  max-width: 10ch;
+.writing-index-page .writing-field ::selection {
+  background: var(--wi-cream);
+  color: var(--wi-grape);
 }
 
-.writing-page .writing-endnote .writing-hello__lede {
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
-  font-weight: 550;
+.writing-index-page main :is(a, button):focus-visible {
+  border-radius: 0.5rem;
+  outline: 3px solid var(--wi-pink);
+  outline-offset: 4px;
+}
+
+.writing-index-page .writing-index {
+  padding: clamp(2.25rem, 6vw, 5rem) 0 0;
+}
+
+.writing-index-page .writing-index__header {
+  display: grid;
+  gap: clamp(1.5rem, 3.2vw, 2.75rem);
+  margin: 0 auto clamp(2.25rem, 4.5vw, 3.5rem);
+  max-width: var(--max);
+  padding-inline: 1.25rem;
+}
+
+.writing-index-page .writing-index__header h1 {
+  --wt-glow: var(--wi-pink);
+  color: var(--wi-ink);
+  font-family: var(--wi-round);
+  font-size: clamp(4rem, 13vw, 9.5rem);
+  font-weight: 980;
+  letter-spacing: -0.035em;
+  line-height: 0.86;
+  margin: 0 0 0 -0.04em;
+  max-width: none;
+}
+
+.writing-index__aside {
+  align-items: end;
+  column-gap: clamp(2rem, 6vw, 6rem);
+  display: grid;
+  grid-template-columns: minmax(0, 36rem) minmax(14rem, 24rem);
+  justify-content: space-between;
+  row-gap: 1.25rem;
+}
+
+.writing-index-page .writing-index__intro {
+  color: var(--wi-ink);
+  font-family: var(--wi-round);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 650;
+  line-height: 1.42;
+  margin: 0;
+  max-width: 36ch;
+  text-wrap: pretty;
+}
+
+.writing-scale {
+  margin: 0;
+  width: 100%;
+}
+
+.writing-scale__steps {
+  align-items: baseline;
+  border-bottom: 3px solid var(--wi-ink);
+  color: var(--wi-ink);
+  display: flex;
+  font-family: var(--wi-round);
+  font-size: clamp(2rem, 3.2vw, 2.7rem);
+  justify-content: space-between;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  padding-bottom: 0.6rem;
+}
+
+.writing-scale__steps span:nth-child(1) { font-weight: 360; }
+.writing-scale__steps span:nth-child(2) { font-weight: 560; }
+.writing-scale__steps span:nth-child(3) { font-weight: 780; }
+.writing-scale__steps span:nth-child(4) { font-weight: 980; }
+
+.writing-scale__caption {
+  color: var(--wi-muted);
+  display: flex;
+  font-family: var(--wi-round);
+  font-size: 0.88rem;
+  font-weight: 800;
+  justify-content: space-between;
+  margin-top: 0.55rem;
+}
+
+/* The field: one grape slab holding the list. */
+.writing-index-page .writing-field {
+  background: var(--wi-grape);
+  border-radius: var(--wi-slab);
+  color: var(--wi-cream);
+  font-family: var(--wi-round);
+  padding-block: clamp(0.5rem, 1.5vw, 1.25rem) clamp(1rem, 2.5vw, 2rem);
+  position: relative;
+  z-index: 1;
+}
+
+.writing-index-page .writing-list {
+  list-style: none;
+  margin: 0 auto;
+  max-width: var(--max);
+  padding: 0 1.25rem;
+}
+
+.writing-index-page .writing-entry {
+  --topic: var(--wi-bubble);
+  border-bottom: 2px solid rgba(255, 246, 224, 0.26);
+  display: grid;
+  gap: 1rem clamp(2rem, 5vw, 4rem);
+  grid-template-columns: minmax(9rem, 0.24fr) minmax(0, 1fr);
+  padding-block: clamp(1.75rem, 3.6vw, 2.75rem);
+}
+
+.writing-index-page .writing-entry:last-child {
+  border-bottom: 0;
+}
+
+.writing-entry[data-topic="application"] { --topic: var(--wi-sun); }
+.writing-entry[data-topic="model"] { --topic: var(--wi-sky); }
+.writing-entry[data-topic="systems"] { --topic: var(--wi-coral); }
+.writing-entry[data-topic="interface"] { --topic: var(--wi-mint); }
+.writing-entry[data-topic="open"] { --topic: var(--wi-bubble); }
+.writing-entry[data-topic="play"] { --topic: var(--wi-lime); }
+
+.writing-index-page .writing-entry__meta {
+  align-items: flex-start;
+  color: var(--wi-mist);
+  display: flex;
+  flex-direction: column;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  gap: 0.2rem;
+  line-height: 1.45;
+  margin: 0.55rem 0 0;
+}
+
+.writing-index-page .writing-entry__topic {
+  align-items: center;
+  background: var(--topic);
+  border-radius: 999px;
+  color: var(--wi-ink);
+  display: inline-flex;
+  font-size: 0.82rem;
+  font-weight: 900;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.6rem;
+}
+
+.writing-index-page .writing-entry__topic::before {
+  background: currentColor;
+  border-radius: 50%;
+  content: "";
+  flex: 0 0 auto;
+  height: 0.55rem;
+  width: 0.55rem;
+}
+
+/* Recency in weight: the newest title takes the heaviest cut. */
+.writing-index-page .writing-entry h2 {
+  font-family: var(--wi-round);
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  font-weight: 360;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  margin: 0 0 1rem;
+  max-width: 20ch;
+}
+
+.writing-index-page .writing-entry:nth-child(1) h2 { font-weight: 980; }
+.writing-index-page .writing-entry:nth-child(2) h2 { font-weight: 780; }
+.writing-index-page .writing-entry:nth-child(3) h2 { font-weight: 560; }
+
+.writing-index-page .writing-entry h2 a {
+  color: var(--topic);
+  text-decoration: none;
+}
+
+.writing-index-page .writing-field :is(a, button):focus-visible {
+  outline-color: var(--wi-cream);
+}
+
+.writing-index-page .writing-entry__summary {
+  color: var(--wi-cream);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 1.35rem;
+  max-width: 58ch;
+}
+
+.writing-index-page .writing-entry__link {
+  align-items: center;
+  background: var(--wi-cream);
+  border-radius: 999px;
+  color: var(--wi-ink);
+  display: inline-flex;
+  font-size: 0.92rem;
+  font-weight: 850;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  text-decoration: none;
+  transition: background 160ms ease;
+}
+
+.writing-index-page .writing-entry__link span {
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.writing-index-page .writing-entry:is(:hover, :focus-within) .writing-entry__link {
+  background: var(--topic);
+}
+
+.writing-index-page .writing-entry:is(:hover, :focus-within) .writing-entry__link span {
+  transform: translateX(0.2rem);
+}
+
+/* The closing invitation, in the same face. */
+.writing-index-page .writing-endnote {
+  margin-top: calc(var(--wi-slab) * -1);
+  min-height: 32rem;
+}
+
+.writing-index-page .writing-endnote .writing-hello__inner {
+  padding: clamp(5rem, 9vw, 7.5rem) 1.25rem clamp(4rem, 8vw, 6.5rem);
+}
+
+.writing-index-page .writing-endnote h2 {
+  --wt-glow: var(--wi-pink);
+  color: var(--wi-ink);
+  font-family: var(--wi-round);
+  font-size: clamp(3.2rem, 8vw, 6rem);
+  font-weight: 980;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  margin: 0 0 1.5rem;
+  /* Breaks as "That's all / for now." */
+  max-width: 5em;
+}
+
+.writing-index-page .writing-endnote .writing-hello__lede {
+  color: var(--wi-ink);
+  font-family: var(--wi-round);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 650;
   line-height: 1.5;
-  max-width: 35ch;
+  max-width: 36ch;
+}
+
+.writing-index-page .writing-hello .button {
+  border-radius: 999px;
+  border-width: 2px;
+  font-family: var(--wi-round);
+  font-size: 1rem;
+  font-weight: 850;
+  padding: 0.85rem 1.45rem;
+}
+
+.writing-index-page .writing-hello .button.primary {
+  background: var(--wi-ink);
+  border-color: var(--wi-ink);
+  color: var(--wi-sun);
+}
+
+.writing-index-page .writing-hello .button.secondary {
+  background: transparent;
+  border-color: var(--wi-ink);
+  color: var(--wi-ink);
+}
+
+.writing-index-page .writing-hello .button.primary:is(:hover, :focus-visible) {
+  background: var(--wi-pink);
+  border-color: var(--wi-pink);
+  color: #fff;
+}
+
+.writing-index-page .writing-hello .button.secondary:is(:hover, :focus-visible) {
+  background: var(--wi-sun);
+}
+
+@media (max-width: 860px) {
+  .writing-index__aside {
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .writing-scale {
+    max-width: 22rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .writing-index-page .writing-entry {
+    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .writing-index-page .writing-entry__meta {
+    align-items: center;
+    column-gap: 0.85rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 0;
+  }
+
+  .writing-index-page .writing-entry__topic {
+    margin-bottom: 0;
+  }
+
+  .writing-index-page .writing-endnote {
+    min-height: 28rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .writing-index-page :is(.writing-entry__link, .writing-entry__link span) {
+    transition: none;
+  }
+
+  .writing-index-page .writing-entry:is(:hover, :focus-within) .writing-entry__link span {
+    transform: none;
+  }
 }
 
 .writing-page .writing-article {
@@ -455,24 +707,7 @@
 }
 
 @media (max-width: 620px) {
-  .writing-page :is(.writing-index, .writing-article) {
-    padding-inline: 1.25rem;
-  }
-
-  .writing-page .writing-entry {
-    gap: 0.85rem;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .writing-page .writing-entry__meta {
-    margin-top: 0;
-  }
-
-  .writing-page .writing-endnote {
-    min-height: 31rem;
-  }
-
-  .writing-page .writing-endnote .writing-hello__inner {
+  .writing-page .writing-article {
     padding-inline: 1.25rem;
   }
 
@@ -499,9 +734,33 @@
     display: none;
   }
 
-  .writing-page :is(.writing-index, .writing-article) {
+  .writing-page .writing-article {
     max-width: none;
     padding: 0;
+  }
+
+  .writing-index-page :is(.writing-index, .writing-field) {
+    background: none;
+    color: black;
+    padding: 0;
+  }
+
+  .writing-index-page :is(.writing-index__header h1, .writing-index__intro, .writing-entry h2 a, .writing-entry__meta, .writing-entry__summary) {
+    color: black;
+  }
+
+  .writing-index-page :is(.writing-scale, .writing-entry__link) {
+    display: none;
+  }
+
+  .writing-index-page .writing-entry__topic {
+    background: none;
+    padding: 0;
+  }
+
+  .writing-index-page .writing-entry {
+    border-color: #999;
+    break-inside: avoid;
   }
 
   .writing-page .article-header {
