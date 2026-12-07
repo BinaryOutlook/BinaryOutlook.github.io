@@ -15,6 +15,10 @@
     [data-wt-room="N"] The most its letters may rise above rest (default 380).
                        Boxes are locked to it, so a smaller room keeps light
                        words from sitting in loose boxes.
+    [data-wt-roar]     Roars once its scope has lit, and again when clicked
+                       or tapped: a weight wave runs out from it through the
+                       scope's letters at ROAR_SPEED, and the element carries
+                       .is-roaring meanwhile so CSS can draw the matching ring.
   Letters near a mouse or pen swell. Nothing moves on its own after the
   entrance, so frames only run while something is changing.
 */
@@ -31,12 +35,17 @@
   const HEAT_AMP = 300;
   const HEAT_AMP_REDUCED = 150;
   const FONT_WAIT = 1200;
+  const ROAR_SPEED = 1.2; // px per ms; the footer's CSS ring grows at the same rate
+  const ROAR_AMP = 520;
+  const ROAR_RISE = 150; // ms from the wave front to a letter's peak
+  const ROAR_RING = 1450; // ms .is-roaring stays on, covering both CSS rings
 
   const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = reduceQuery.matches;
 
   const scopes = new Map();
   const lifts = new Map();
+  const roars = [];
   const words = [];
   const letters = [];
   const pointer = { inside: false, cx: 0, cy: 0 };
@@ -68,6 +77,10 @@
   }
 
   targets.forEach(split);
+
+  document.querySelectorAll("[data-wt-roar]").forEach((element) => {
+    roars.push({ element, timer: 0 });
+  });
 
   function split(target) {
     const text = target.textContent.replace(/\s+/g, " ").trim();
@@ -113,6 +126,7 @@
           weight: -1,
           opacity: -1,
           warmth: -1,
+          roarAt: -1e9,
           // Letters outside an ignite scope rest lit from the start.
           igniteAt: scope && !reduced ? Infinity : -1e9,
         };
@@ -231,6 +245,40 @@
     scope.letters.forEach((letter, index) => {
       letter.igniteAt = now + 60 + index * stagger;
     });
+    // A roar inside the scope answers once its own letters have lit.
+    roars.forEach((roarer) => {
+      if (!scope.element.contains(roarer.element)) return;
+      const lit = scope.letters.filter((letter) => roarer.element.contains(letter.element));
+      const ready = lit.length ? Math.max(...lit.map((letter) => letter.igniteAt)) : now;
+      window.setTimeout(() => roar(roarer), ready - now + 240);
+    });
+  }
+
+  // The wave starts at the roarer's centre and reaches each letter in its
+  // scope when a ring growing at ROAR_SPEED would.
+  function roar(roarer) {
+    if (reduced || !started) return;
+    const { element } = roarer;
+    const scopeElement = element.closest("[data-wt-ignite]");
+    const scope = scopeElement && scopes.get(scopeElement);
+    const field = scope
+      ? scope.letters
+      : letters.filter((letter) => element.contains(letter.element));
+    const rect = element.getBoundingClientRect();
+    const ox = rect.left + rect.width / 2 + window.scrollX;
+    const oy = rect.top + rect.height / 2 + window.scrollY;
+    const now = window.performance.now();
+    field.forEach((letter) => {
+      letter.roarAt = now + Math.hypot(letter.x - ox, letter.y - oy) / ROAR_SPEED;
+    });
+
+    // Restart the CSS ring even if the last one is still running.
+    window.clearTimeout(roarer.timer);
+    element.classList.remove("is-roaring");
+    void element.offsetWidth;
+    element.classList.add("is-roaring");
+    roarer.timer = window.setTimeout(() => element.classList.remove("is-roaring"), ROAR_RING);
+    schedule();
   }
 
   function schedule() {
@@ -285,6 +333,16 @@
       }
 
       let boost = letter.lift ? letter.lift.amount * letter.rise : 0;
+      let roared = 0;
+      const since = now - letter.roarAt;
+      if (since < 0) {
+        busy = true;
+      } else if (since < ROAR_RISE * 7) {
+        const u = since / ROAR_RISE;
+        roared = ROAR_AMP * u * Math.exp(1 - u);
+        boost += roared;
+        busy = true;
+      }
       let warmed = 0;
       if (heat > 0) {
         const dx = letter.x - px;
@@ -310,7 +368,7 @@
       }
 
       if (letter.glow) {
-        const warmth = Math.round(Math.min(1, warmed / 200) * 20) / 20;
+        const warmth = Math.round(Math.min(1, warmed / 200 + roared / ROAR_AMP) * 20) / 20;
         if (warmth !== letter.warmth) {
           letter.warmth = warmth;
           letter.element.style.setProperty("--wt-h", String(warmth));
@@ -373,6 +431,10 @@
     lift.element.addEventListener("focusout", (event) => {
       if (!lift.element.contains(event.relatedTarget)) set(lift.element.matches(":hover"));
     });
+  });
+
+  roars.forEach((roarer) => {
+    roarer.element.addEventListener("click", () => roar(roarer));
   });
 
   const onReduceChange = () => {
