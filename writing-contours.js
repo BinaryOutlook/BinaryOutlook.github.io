@@ -170,9 +170,9 @@ if (writingCanvas) {
     }
 
     function refreshContourGradients() {
-      connectorGradient = createContourGradient(106, 53, 232, 0.07);
-      inkGradient = createContourGradient(106, 53, 232, 0.26);
-      accentGradient = createContourGradient(200, 0, 106, 0.4);
+      connectorGradient = createContourGradient(23, 54, 64, 0.055);
+      inkGradient = createContourGradient(23, 54, 64, 0.24);
+      accentGradient = createContourGradient(168, 69, 50, 0.38);
     }
 
     function traceContour(contour, contourIndex) {

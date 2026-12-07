@@ -51,9 +51,9 @@ Markdown conversion. The page layout is shared; article outlines are unrestricte
    and sharing metadata, ready to fill in when an image is selected.
 5. Add an entry at the top of `.writing-list` in `writing.html`, following the
    existing topic, date, word count, title, summary, and link pattern. Set the
-   entry's `data-topic` (`application`, `model`, `systems`, `interface`, `open`,
-   or `play`, as on the Ignition page) and give its visible topic label the
-   matching name; the colour follows from it. Title weight follows position, so
+   entry's `data-topic` (`application`, `model`, `systems` or `interface`, matching
+   the homepage directions, or `open` for open source) and give its visible topic
+   label the matching name; the stripe colour follows from it. Title weight follows position, so
    the new entry takes the heaviest cut and the older ones step down on their
    own. Give the count
    span a `data-word-count-for="<slug>"` attribute matching the article folder;
