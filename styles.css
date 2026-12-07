@@ -1398,101 +1398,147 @@ h3 {
   }
 }
 
-.site-footer {
-  align-items: center;
-  background: #e6bd62;
-  border-top: 0;
-  color: rgba(23, 54, 64, 0.78);
-  display: grid;
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  gap: 1rem;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  isolation: isolate;
-  margin: 0;
-  max-width: none;
-  min-height: clamp(5.75rem, 9vw, 6.5rem);
+/* Rounded variable face, shared by the footer, the writing index and Ignition.
+   Nunito, self-hosted under the SIL Open Font License (assets/fonts). */
+@font-face {
+  font-display: swap;
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 200 1000;
+  src: url("./assets/fonts/nunito-var-latin.woff2") format("woff2");
+}
+
+/* Letters split by weight-type.js. */
+.wt-sr {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
   overflow: hidden;
-  padding: clamp(1rem, 2vw, 1.5rem) max(1.25rem, calc((100vw - var(--max)) / 2));
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.wt-glyphs {
+  column-gap: 0.26em;
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.wt-part {
+  contain: layout;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.wt-glyphs.is-measuring,
+.wt-glyphs.is-locked {
+  flex-wrap: nowrap;
+}
+
+.wt-glyphs.is-locked {
+  contain: layout;
+}
+
+[data-wt-glow] .wt-l {
+  color: color-mix(in oklab, currentColor, var(--wt-glow, #c8006a) calc(var(--wt-h, 0) * 100%));
+}
+
+/* Footer: a sun slab signed off in weight. "Proudly" rests at a hairline,
+   "Lions" at full black; letters ignite as the footer comes into view and
+   swell, blushing pink, under the pointer. */
+.site-footer {
+  --footer-sun: #ffd43b;
+  --footer-ink: #1d1433;
+  --footer-muted: #4a3d62;
+  --footer-grape: #6a35e8;
+  --footer-r: clamp(1.5rem, 3.5vw, 2.75rem);
+  background: var(--footer-sun);
+  border-radius: var(--footer-r) var(--footer-r) 0 0;
+  color: var(--footer-ink);
+  font-family: "Nunito", ui-rounded, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Laid over the last section's foot, so the corners show its colour. */
+  margin: calc(var(--footer-r) * -1) 0 0;
+  max-width: none;
+  padding: clamp(2rem, 4.5vw, 3.5rem) max(1.25rem, calc((100vw - var(--max)) / 2)) clamp(1.1rem, 2.2vw, 1.6rem);
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .site-footer p {
   margin: 0;
 }
 
-.site-footer strong {
-  color: #173640;
+.site-footer ::selection {
+  background: var(--footer-ink);
+  color: var(--footer-sun);
 }
 
-.site-footer::before {
-  background:
-    repeating-linear-gradient(
-      30deg,
-      transparent 0 35px,
-      rgba(126, 61, 43, 0.12) 36px 37px
-    ),
-    repeating-linear-gradient(
-      150deg,
-      transparent 0 35px,
-      rgba(126, 61, 43, 0.12) 36px 37px
-    );
-  content: "";
-  inset: -25%;
-  opacity: 0.55;
-  pointer-events: none;
-  position: absolute;
-  z-index: 0;
+.footer-slogan {
+  font-size: clamp(3rem, 8.6vw, 6rem);
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  margin: 0 0 clamp(1.5rem, 3.5vw, 2.5rem) -0.04em;
 }
 
-.footer-mesh-canvas {
-  height: 100%;
-  inset: 0;
-  opacity: 0.82;
-  pointer-events: none;
-  position: absolute;
-  width: 100%;
-  z-index: 1;
+.footer-slogan__soft {
+  color: var(--footer-grape);
+  font-weight: 300;
 }
 
-.site-footer p,
-.footer-brand {
-  position: relative;
-  z-index: 2;
+.footer-slogan__loud {
+  color: var(--footer-ink);
+  font-weight: 980;
+}
+
+.footer-base {
+  align-items: center;
+  border-top: 2px solid var(--footer-ink);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  justify-content: space-between;
+  padding-top: 1rem;
 }
 
 .footer-brand {
   align-items: center;
+  border-radius: 999px;
+  color: var(--footer-ink);
   display: inline-flex;
+  font-size: 1rem;
+  font-weight: 900;
   gap: 0.65rem;
-  justify-self: start;
+}
+
+.footer-brand strong {
+  font-weight: inherit;
 }
 
 .footer-brand img {
   flex: 0 0 auto;
-  height: 2.75rem;
+  height: 2.5rem;
   object-fit: contain;
-  width: 2.75rem;
+  width: 2.5rem;
 }
 
-.footer-slogan {
-  color: #7e3d2b;
-  font-size: 0.82rem;
-  font-weight: 850;
-  justify-self: center;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.footer-brand:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.footer-brand:focus-visible {
+  outline: 3px solid var(--footer-ink);
+  outline-offset: 4px;
 }
 
 .footer-copyright {
-  font-size: 0.88rem;
-  justify-self: end;
+  color: var(--footer-muted);
+  font-size: 0.9rem;
+  font-weight: 750;
 }
 
 .writing-page {
@@ -1769,33 +1815,6 @@ h3 {
     min-height: 230px;
   }
 
-  .site-footer {
-    gap: 0.25rem 0.75rem;
-    grid-template-columns: minmax(0, 1fr) auto;
-    min-height: 0;
-    padding-bottom: 1.1rem;
-    padding-top: 1.1rem;
-  }
-
-  .footer-brand {
-    gap: 0.5rem;
-  }
-
-  .footer-brand img {
-    height: 2.25rem;
-    width: 2.25rem;
-  }
-
-  .footer-slogan {
-    font-size: 0.72rem;
-    justify-self: end;
-  }
-
-  .footer-copyright {
-    font-size: 0.78rem;
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
 
   .writing-hello {
     min-height: max(34rem, calc(100svh - 166px));
