@@ -1408,28 +1408,43 @@ h3 {
   src: url("./assets/fonts/nunito-var-latin.woff2") format("woff2");
 }
 
-/* Letters split by weight-type.js. */
-.wt-sr {
-  border: 0;
-  clip: rect(0 0 0 0);
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  padding: 0;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
-}
-
+/* Letters split by weight-type.js. The words stay in the page once, as a
+   transparent text layer stacked over the animated letters, so selection,
+   copying, find-in-page and screen readers meet plain text. The letters are
+   drawn from data-c and kept out of selection and pointer hits. */
 .wt-glyphs {
   column-gap: 0.26em;
   display: inline-flex;
   flex-wrap: wrap;
+  position: relative;
+}
+
+.wt-text {
+  color: transparent;
+  inset: 0;
+  position: absolute;
+  z-index: 1;
+}
+
+.wt-glyphs > .wt-text::selection {
+  background: rgba(23, 54, 64, 0.22);
+  color: transparent;
+}
+
+.wt-l::before {
+  content: attr(data-c);
+}
+
+.wt-split[data-wt-roar] {
+  cursor: pointer;
 }
 
 .wt-part {
   contain: layout;
   display: inline-block;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
   white-space: nowrap;
 }
 
@@ -1496,6 +1511,20 @@ h3 {
   pointer-events: none;
   position: absolute;
   z-index: -1;
+}
+
+/* The canvas grid (script.js) takes over from the CSS lattice once drawn. */
+.footer-grid {
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: -1;
+}
+
+.site-footer.has-grid::before {
+  display: none;
 }
 
 .site-footer p {

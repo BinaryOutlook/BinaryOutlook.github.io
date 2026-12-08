@@ -72,53 +72,12 @@
   max-width: none;
 }
 
-.writing-index__aside {
-  align-items: end;
-  column-gap: clamp(2rem, 6vw, 6rem);
-  display: grid;
-  grid-template-columns: minmax(0, 36rem) minmax(14rem, 22rem);
-  justify-content: space-between;
-  row-gap: 1.25rem;
-}
-
 .writing-index-page .writing-index__intro {
   color: var(--writing-muted);
   font-size: clamp(1.1rem, 2vw, 1.35rem);
   line-height: 1.5;
   margin: 0;
   max-width: 43ch;
-}
-
-.writing-scale {
-  margin: 0;
-  width: 100%;
-}
-
-.writing-scale__steps {
-  align-items: baseline;
-  border-bottom: 2px solid var(--writing-ink);
-  color: var(--writing-ink);
-  display: flex;
-  font-family: var(--wi-round);
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
-  justify-content: space-between;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  padding-bottom: 0.55rem;
-}
-
-.writing-scale__steps span:nth-child(1) { font-weight: 360; }
-.writing-scale__steps span:nth-child(2) { font-weight: 560; }
-.writing-scale__steps span:nth-child(3) { font-weight: 780; }
-.writing-scale__steps span:nth-child(4) { font-weight: 980; }
-
-.writing-scale__caption {
-  color: var(--writing-muted);
-  display: flex;
-  font-size: 0.8rem;
-  font-weight: 700;
-  justify-content: space-between;
-  margin-top: 0.5rem;
 }
 
 .writing-index-page .writing-list {
@@ -264,17 +223,6 @@
   font-weight: 550;
   line-height: 1.5;
   max-width: 35ch;
-}
-
-@media (max-width: 860px) {
-  .writing-index__aside {
-    align-items: start;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .writing-scale {
-    max-width: 22rem;
-  }
 }
 
 @media (max-width: 620px) {
@@ -670,7 +618,7 @@
     color: black;
   }
 
-  .writing-index-page :is(.writing-scale, .writing-entry__link) {
+  .writing-index-page .writing-entry__link {
     display: none;
   }
 
