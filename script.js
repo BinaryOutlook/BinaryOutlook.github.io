@@ -564,8 +564,8 @@ document.querySelectorAll("[data-copy-email]").forEach((button) => {
 
 // Footer: the band's isometric grid. It rests flat, rises into a hill under a
 // mouse or pen, and ripples outward when the lions roar (weight-type.js sends
-// "wt:roar"). Raised points pick up the site's accent colours and raised
-// facets catch the light. Frames run only while the grid is moving.
+// "wt:roar"). Raised facets catch the light. Frames run only while the grid
+// is moving.
 const footerGrid = document.querySelector("[data-footer-grid]");
 const footerGridContext = footerGrid ? footerGrid.getContext("2d") : null;
 
@@ -583,7 +583,6 @@ if (footerGridHost && footerGridContext) {
   const RIPPLE_WIDTH = 30;
   const RIPPLE_LIFE = 1600;
   const LINE_ALPHA = [0.24, 0.34, 0.48, 0.62];
-  const ACCENTS = ["#b3311f", "#1859a8", "#173640"];
   const hill = { x: 0, y: 0, tx: 0, ty: 0, strength: 0, target: 0 };
   const pointer = { clientX: 0, clientY: 0 };
   const ripples = [];
@@ -614,7 +613,6 @@ if (footerGridHost && footerGridContext) {
         x: (i - 1) * CELL + offset,
         y: (j - 2) * ROW,
         z: 0,
-        tone: (i + j) % 3,
       }));
     });
   }
@@ -669,25 +667,6 @@ if (footerGridHost && footerGridContext) {
       context.strokeStyle = `rgba(126, 61, 43, ${LINE_ALPHA[band]})`;
       context.stroke(path);
     });
-
-    // Raised points: red circles, blue squares, slate circles.
-    rows.forEach((row) => {
-      row.forEach((node) => {
-        if (node.z < 5) return;
-        const size = Math.min(4.5, 1 + node.z * 0.16);
-        context.globalAlpha = Math.min(1, (node.z - 5) / 9);
-        context.fillStyle = ACCENTS[node.tone];
-        const y = node.y - node.z;
-        if (node.tone === 1) {
-          context.fillRect(node.x - size, y - size, size * 2, size * 2);
-        } else {
-          context.beginPath();
-          context.arc(node.x, y, size, 0, Math.PI * 2);
-          context.fill();
-        }
-      });
-    });
-    context.globalAlpha = 1;
   }
 
   function frame(now) {
