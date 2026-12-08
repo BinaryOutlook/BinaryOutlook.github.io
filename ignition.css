@@ -6,14 +6,6 @@
   field's top edge are the colour key, and each one lights its topic.
 */
 
-@font-face {
-  font-display: swap;
-  font-family: "Nunito";
-  font-style: normal;
-  font-weight: 200 1000;
-  src: url("./assets/fonts/nunito-var-latin.woff2") format("woff2");
-}
-
 .ignition-page {
   --ig-ink: #1d1433;
   --ig-muted: #54476b;

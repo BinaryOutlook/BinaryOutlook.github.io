@@ -50,7 +50,12 @@ Markdown conversion. The page layout is shared; article outlines are unrestricte
    decision in the delivery notes. The template includes a commented cover figure
    and sharing metadata, ready to fill in when an image is selected.
 5. Add an entry at the top of `.writing-list` in `writing.html`, following the
-   existing title, date, word count, summary, and link pattern. Give the count
+   existing topic, date, word count, title, summary, and link pattern. Set the
+   entry's `data-topic` (`application`, `model`, `systems` or `interface`, matching
+   the homepage directions, or `open` for open source) and give its visible topic
+   label the matching name; the stripe colour follows from it. Title weight follows position, so
+   the new entry takes the heaviest cut and the older ones step down on their
+   own. Give the count
    span a `data-word-count-for="<slug>"` attribute matching the article folder;
    the article starter already has its own `data-word-count` marker. Preserve the
    animated ending below the list. Keep each listed article linked from the index.
