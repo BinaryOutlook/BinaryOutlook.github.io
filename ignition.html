@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="The words I keep coming back to, set in weight: agents, CUDA, open source, interfaces and games."
+    />
+    <meta name="author" content="Binary Outlook" />
+    <meta name="theme-color" content="#f2f0e8" />
+    <meta property="og:title" content="Ignition — Binary Outlook" />
+    <meta
+      property="og:description"
+      content="The words I keep coming back to, set in weight: agents, CUDA, open source, interfaces and games."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://binaryoutlook.github.io/ignition.html" />
+    <link rel="canonical" href="https://binaryoutlook.github.io/ignition.html" />
+    <title>Ignition — Binary Outlook</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="./assets/brand/favicon-lion-48.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/brand/favicon-lion-32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./assets/brand/favicon-lion-16.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./assets/brand/favicon-lion-180.png"
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/nunito-var-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      document.documentElement.classList.add("js-enabled", "ig-pending");
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=20261208-2" />
+    <link rel="stylesheet" href="./ignition.css?v=20261207-1" />
+  </head>
+  <body class="ignition-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand-mark" href="./index.html#top" aria-label="Binary Outlook home">
+          <img
+            class="brand-logo"
+            src="./assets/brand/favicon-lion-180.png"
+            alt=""
+            width="48"
+            height="48"
+          />
+          <span>Binary Outlook</span>
+        </a>
+
+        <button
+          class="menu-button"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+          data-menu-button
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+
+        <div class="nav-links" id="primary-navigation" data-nav-links>
+          <a href="./index.html#about">About</a>
+          <a href="./index.html#direction">Direction</a>
+          <a href="./index.html#projects">Projects</a>
+          <a href="./writing.html">Writing</a>
+          <a class="is-active" href="./ignition.html" aria-current="page">Ignition</a>
+          <a
+            href="https://github.com/BinaryOutlook"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub profile (opens in a new tab)"
+          >
+            GitHub
+          </a>
+          <a href="./index.html#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="ig-hero" id="top" aria-labelledby="ig-title" data-ig-band>
+        <div class="ig-hero__inner">
+          <h1 class="ig-title" id="ig-title" data-ig-split data-weight="5">Ignition</h1>
+          <div class="ig-hero__aside">
+            <p class="ig-lede">
+              The words I keep coming back to, set in weight. The heavier a word,
+              the more of my time it is taking right now.
+            </p>
+            <figure class="ig-scale">
+              <div class="ig-scale__steps" aria-hidden="true">
+                <span data-weight="1">Aa</span>
+                <span data-weight="2">Aa</span>
+                <span data-weight="3">Aa</span>
+                <span data-weight="4">Aa</span>
+                <span data-weight="5">Aa</span>
+              </div>
+              <figcaption class="ig-scale__caption">
+                <span class="ig-sr">Weight scale, from </span>
+                <span>Passing interest</span>
+                <span class="ig-sr"> to </span>
+                <span>Most of my week</span>
+              </figcaption>
+            </figure>
+            <p class="ig-hint">
+              <span class="ig-hint__pointer">Run the pointer across the words to warm them up.<span class="ig-hint__pointer-spark"> Click to send a spark through the page.</span></span>
+              <span class="ig-hint__touch">Tap anywhere to send a spark through the words.</span>
+            </p>
+            <p class="ig-meta">
+              Edited by hand. Last lit <time datetime="2026-12-05">5 December 2026</time>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!--
+        Topic key: folder tabs on the field's top edge. Each tab lights the
+        words of one topic; its colour is the colour those words are set in.
+        data-note shows in the field's hint line while the topic is lit.
+      -->
+      <div class="ig-key" role="group" aria-label="Light one topic" data-ig-key>
+        <button class="ig-tab ig-tab--application" type="button" aria-pressed="false" data-ig-topic="application" data-note="Agents that ask before they act.">
+          <span class="ig-tab__label"><span class="ig-tab__dot" aria-hidden="true"></span><span class="ig-tab__name">Application</span></span>
+        </button>
+        <button class="ig-tab ig-tab--model" type="button" aria-pressed="false" data-ig-topic="model" data-note="Smaller networks, after training.">
+          <span class="ig-tab__label"><span class="ig-tab__dot" aria-hidden="true"></span><span class="ig-tab__name">Model</span></span>
+        </button>
+        <button class="ig-tab ig-tab--systems" type="button" aria-pressed="false" data-ig-topic="systems" data-note="More out of every GPU hour.">
+          <span class="ig-tab__label"><span class="ig-tab__dot" aria-hidden="true"></span><span class="ig-tab__name">Systems</span></span>
+        </button>
+        <button class="ig-tab ig-tab--interface" type="button" aria-pressed="false" data-ig-topic="interface" data-note="Front ends, and the small moments in them.">
+          <span class="ig-tab__label"><span class="ig-tab__dot" aria-hidden="true"></span><span class="ig-tab__name">Interface</span></span>
+        </button>
+        <button class="ig-tab ig-tab--open" type="button" aria-pressed="false" data-ig-topic="open" data-note="Software that stays free to carry forward.">
+          <span class="ig-tab__label"><span class="ig-tab__dot" aria-hidden="true"></span><span class="ig-tab__name">Open source</span></span>
+        </button>
+        <button class="ig-tab ig-tab--play" type="button" aria-pressed="false" data-ig-topic="play" data-note="Badminton tactics and browser games.">
+          <span class="ig-tab__label"><span class="ig-tab__dot" aria-hidden="true"></span><span class="ig-tab__name">Play</span></span>
+        </button>
+      </div>
+
+      <section class="ig-field" aria-labelledby="ig-field-title" data-ig-band>
+        <div class="ig-field__inner">
+          <div class="ig-field__head">
+            <h2 id="ig-field-title">The short list</h2>
+            <p data-ig-hint>A few words from each topic, mixed together. Pick a colour above to light one.</p>
+          </div>
+
+          <!--
+            Keyword list: edit by hand, and keep it short.
+            data-weight runs from 1 (passing interest) to 5 (most of my week).
+            data-topic is one of: application, model, systems, interface, open, play.
+            About three words per topic reads best; mix the order so no two
+            neighbours share a colour. Keep single words under about 13 letters
+            so they fit on a phone.
+          -->
+          <ul class="ig-words">
+            <li data-ig-split data-topic="systems" data-weight="5">CUDA</li>
+            <li data-ig-split data-topic="open" data-weight="4">Software freedom</li>
+            <li data-ig-split data-topic="interface" data-weight="1">Canvas</li>
+            <li data-ig-split data-topic="application" data-weight="5">AI agents</li>
+            <li data-ig-split data-topic="model" data-weight="4">Quantization</li>
+            <li data-ig-split data-topic="play" data-weight="1">Decisions</li>
+            <li data-ig-split data-topic="interface" data-weight="4">Front end</li>
+            <li data-ig-split data-topic="open" data-weight="1">The bazaar</li>
+            <li data-ig-split data-topic="play" data-weight="4">Badminton</li>
+            <li data-ig-split data-topic="application" data-weight="4">Approvals</li>
+            <li data-ig-split data-topic="systems" data-weight="1">HPC</li>
+            <li data-ig-split data-topic="model" data-weight="2">Deep learning</li>
+            <li data-ig-split data-topic="open" data-weight="5">Open source</li>
+            <li data-ig-split data-topic="interface" data-weight="3">VS Code</li>
+            <li data-ig-split data-topic="systems" data-weight="4">Parallelism</li>
+            <li data-ig-split data-topic="play" data-weight="3">Browser games</li>
+            <li data-ig-split data-topic="model" data-weight="4">CNNs</li>
+            <li data-ig-split data-topic="application" data-weight="3">Audit trails</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ig-close" aria-labelledby="ig-close-title" data-ig-band>
+        <div class="ig-close__inner">
+          <h2 class="ig-close__title" id="ig-close-title" data-ig-split data-weight="5">That’s what’s burning right now.</h2>
+          <p class="ig-close__lede">
+            A short list, not the whole of it. I edit it by hand, so it drifts
+            between updates. If one of these words is yours too, the projects and
+            essays are the best place to start.
+          </p>
+          <div class="hero-actions ig-actions">
+            <a class="button primary" href="./index.html#projects">See the projects</a>
+            <a class="button secondary" href="./writing.html">Read the writing</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button class="ig-motion" type="button" data-ig-motion hidden>
+      <svg class="ig-motion__icon ig-motion__icon--pause" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x="4.5" y="3.5" width="4" height="13" rx="2" />
+        <rect x="11.5" y="3.5" width="4" height="13" rx="2" />
+      </svg>
+      <svg class="ig-motion__icon ig-motion__icon--play" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path d="M6.2 3.9c0-1.1 1.2-1.8 2.2-1.2l8.3 4.9c1 .6 1 2 0 2.6l-8.3 4.9c-1 .6-2.2-.1-2.2-1.2z" transform="translate(0 1.2)" />
+      </svg>
+      <span data-ig-motion-label>Pause motion</span>
+    </button>
+
+    <footer class="site-footer">
+      <canvas class="footer-grid" aria-hidden="true" data-footer-grid></canvas>
+      <p class="footer-slogan" data-wt-ignite data-wt-glow data-wt-room="300">
+        <span class="footer-slogan__soft" data-wt>Proudly</span>
+        <span class="footer-slogan__loud" data-wt data-wt-roar>Lions</span>
+      </p>
+      <div class="footer-base">
+        <a class="footer-brand" href="#top" aria-label="Back to the top of Binary Outlook">
+          <img src="./assets/brand/favicon-lion-180.png" alt="" width="40" height="40" />
+          <strong>Binary Outlook</strong>
+        </a>
+        <p class="footer-copyright">&copy; 2026 Binary Outlook</p>
+      </div>
+    </footer>
+
+    <script src="./script.js?v=20261208-2"></script>
+    <script src="./weight-type.js?v=20261208-2"></script>
+    <script src="./ignition.js?v=20261207-1"></script>
+  </body>
+</html>

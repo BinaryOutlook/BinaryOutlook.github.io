@@ -18,90 +18,13 @@
   color: var(--writing-accent);
 }
 
-.writing-page .writing-index {
-  margin-inline: auto;
-  max-width: var(--max);
-  padding: clamp(3.5rem, 7vw, 6rem) 1.25rem clamp(4rem, 7vw, 6rem);
-}
-
-.writing-page .writing-index__header {
-  margin-bottom: clamp(2.75rem, 5vw, 4rem);
-}
-
-.writing-page .writing-index__header h1 {
-  font-size: clamp(3.5rem, 9vw, 7rem);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.08;
-  margin-bottom: 1.4rem;
-  max-width: none;
-}
-
-.writing-page .writing-index__intro {
-  color: var(--writing-muted);
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  line-height: 1.5;
-  margin-bottom: 0;
-  max-width: 43ch;
-}
-
-.writing-page .writing-list {
-  border-top: 2px solid var(--writing-ink);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.writing-page .writing-entry {
-  border-bottom: 1px solid var(--writing-rule);
-  display: grid;
-  gap: 1.25rem clamp(2rem, 5vw, 4rem);
-  grid-template-columns: minmax(8rem, 0.24fr) minmax(0, 1fr);
-  padding-block: clamp(2rem, 4vw, 3rem);
-}
-
-.writing-page .writing-entry__meta {
-  color: var(--writing-muted);
-  font-size: 0.86rem;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.5;
-  margin: 0.35rem 0 0;
-}
-
-.writing-page :is(.writing-entry__word-count, .article-word-count) {
+.writing-page .article-word-count {
   display: block;
   font-size: 0.8rem;
   margin-top: 0.3rem;
 }
 
-.writing-page .writing-entry h2 {
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.16;
-  margin-bottom: 1.1rem;
-  max-width: 22ch;
-  text-wrap: balance;
-}
-
-.writing-page .writing-entry h2 a {
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.12em;
-}
-
-.writing-page .writing-entry h2 a:hover {
-  text-decoration-line: underline;
-}
-
-.writing-page .writing-entry__summary {
-  color: var(--writing-muted);
-  font-size: 1.08rem;
-  line-height: 1.65;
-  margin-bottom: 1.35rem;
-  max-width: 58ch;
-}
-
-.writing-page :is(.writing-entry__link, .article-back, .article-footer a) {
+.writing-page :is(.article-back, .article-footer a) {
   color: var(--writing-accent);
   display: inline-block;
   font-size: 0.9rem;
@@ -112,34 +35,234 @@
   text-underline-offset: 0.25em;
 }
 
-.writing-page :is(.writing-entry__link, .article-back, .article-footer a):hover {
+.writing-page :is(.article-back, .article-footer a):hover {
   color: var(--writing-ink);
+}
+
+/* Writing index: the essays set in weight on the page's own paper. Title
+   weight follows recency (newest heaviest), each topic carries the stripe
+   colour of the matching homepage direction, and the list ignites newest-first
+   as it comes into view (weight-type.js). Articles keep their own layout. */
+.writing-index-page {
+  --wi-round: "Nunito", ui-rounded, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --wi-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.writing-index-page .writing-index {
+  margin-inline: auto;
+  max-width: var(--max);
+  padding: clamp(3rem, 6.5vw, 5.5rem) 1.25rem clamp(4rem, 7vw, 6rem);
+}
+
+.writing-index-page .writing-index__header {
+  display: grid;
+  gap: clamp(1.5rem, 3.2vw, 2.5rem);
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.writing-index-page .writing-index__header h1 {
+  --wt-glow: var(--writing-accent);
+  color: var(--writing-ink);
+  font-family: var(--wi-round);
+  font-size: clamp(4rem, 12vw, 8.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+  margin: 0 0 0 -0.04em;
+  max-width: none;
+}
+
+.writing-index-page .writing-index__intro {
+  color: var(--writing-muted);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 43ch;
+}
+
+.writing-index-page .writing-list {
+  border-top: 2px solid var(--writing-ink);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.writing-index-page .writing-entry {
+  --topic: var(--writing-accent);
+  border-bottom: 1px solid var(--writing-rule);
+  display: grid;
+  gap: 1rem clamp(2rem, 5vw, 4rem);
+  grid-template-columns: minmax(9rem, 0.24fr) minmax(0, 1fr);
+  padding-block: clamp(1.9rem, 3.8vw, 2.9rem);
+}
+
+/* Topic stripes reuse the homepage direction colours. */
+.writing-entry[data-topic="application"] { --topic: var(--yellow); }
+.writing-entry[data-topic="model"] { --topic: var(--blue); }
+.writing-entry[data-topic="systems"] { --topic: var(--red); }
+.writing-entry[data-topic="interface"] { --topic: var(--teal); }
+.writing-entry[data-topic="open"] { --topic: var(--violet); }
+
+.writing-index-page .writing-entry__meta {
+  align-items: flex-start;
+  color: var(--writing-muted);
+  display: flex;
+  flex-direction: column;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  gap: 0.15rem;
+  line-height: 1.5;
+  margin: 0.4rem 0 0;
+}
+
+.writing-index-page .writing-entry__topic {
+  color: var(--writing-ink);
+  display: inline-flex;
+  flex-direction: column;
+  font-size: 0.72rem;
+  font-weight: 850;
+  gap: 0.6rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.45rem;
+  text-transform: uppercase;
+}
+
+.writing-index-page .writing-entry__topic::before {
+  background: var(--topic);
+  content: "";
+  height: 0.36rem;
+  width: 2.25rem;
+}
+
+.writing-index-page .writing-entry__word-count {
+  font-size: 0.8rem;
+}
+
+/* Recency in weight: the newest title takes the heaviest cut. */
+.writing-index-page .writing-entry h2 {
+  color: var(--writing-ink);
+  font-family: var(--wi-round);
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  font-weight: 360;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  margin: 0 0 1rem;
+  max-width: 20ch;
+}
+
+.writing-index-page .writing-entry:nth-child(1) h2 { font-weight: 980; }
+.writing-index-page .writing-entry:nth-child(2) h2 { font-weight: 780; }
+.writing-index-page .writing-entry:nth-child(3) h2 { font-weight: 560; }
+
+.writing-index-page .writing-entry h2 a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.writing-index-page .writing-entry:is(:hover, :focus-within) h2 a {
+  color: var(--writing-accent);
+}
+
+.writing-index-page .writing-entry__summary {
+  color: var(--writing-muted);
+  font-size: 1.06rem;
+  line-height: 1.65;
+  margin: 0 0 1.1rem;
+  max-width: 58ch;
+}
+
+.writing-index-page .writing-entry__link {
+  color: var(--writing-accent);
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 750;
+  padding-block: 0.5rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.writing-index-page .writing-entry__link span {
+  display: inline-block;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.writing-index-page .writing-entry__link:hover {
+  color: var(--writing-ink);
+}
+
+.writing-index-page .writing-entry:is(:hover, :focus-within) .writing-entry__link span {
+  transform: translateX(0.2rem);
 }
 
 /* The original animated welcome becomes a closing invitation. */
-.writing-page .writing-endnote {
-  min-height: 34rem;
+.writing-index-page .writing-endnote {
+  min-height: 32rem;
 }
 
-.writing-page .writing-endnote .writing-hello__inner {
+.writing-index-page .writing-endnote .writing-hello__inner {
   padding-block: clamp(4rem, 7vw, 6rem);
 }
 
-.writing-page .writing-endnote h2 {
+.writing-index-page .writing-endnote h2 {
+  --wt-glow: var(--writing-accent);
   color: var(--writing-ink);
-  font-size: clamp(3.6rem, 9vw, 7.5rem);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.06;
-  margin-bottom: 1.75rem;
-  max-width: 10ch;
+  font-family: var(--wi-round);
+  font-size: clamp(3.2rem, 8vw, 6rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  margin: 0 0 1.5rem;
+  /* Breaks as "That's all / for now." */
+  max-width: 5em;
 }
 
-.writing-page .writing-endnote .writing-hello__lede {
+.writing-index-page .writing-endnote .writing-hello__lede {
   font-size: clamp(1.1rem, 2vw, 1.4rem);
   font-weight: 550;
   line-height: 1.5;
   max-width: 35ch;
+}
+
+@media (max-width: 620px) {
+  .writing-index-page .writing-entry {
+    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .writing-index-page .writing-entry__meta {
+    align-items: center;
+    column-gap: 0.85rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 0;
+  }
+
+  .writing-index-page .writing-entry__topic {
+    align-items: center;
+    flex-direction: row;
+    gap: 0.5rem;
+    margin-bottom: 0;
+  }
+
+  .writing-index-page .writing-entry__topic::before {
+    width: 1.25rem;
+  }
+
+  .writing-index-page .writing-endnote {
+    min-height: 28rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .writing-index-page :is(.writing-entry h2 a, .writing-entry__link span) {
+    transition: none;
+  }
+
+  .writing-index-page .writing-entry:is(:hover, :focus-within) .writing-entry__link span {
+    transform: none;
+  }
 }
 
 .writing-page .writing-article {
@@ -455,24 +578,7 @@
 }
 
 @media (max-width: 620px) {
-  .writing-page :is(.writing-index, .writing-article) {
-    padding-inline: 1.25rem;
-  }
-
-  .writing-page .writing-entry {
-    gap: 0.85rem;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .writing-page .writing-entry__meta {
-    margin-top: 0;
-  }
-
-  .writing-page .writing-endnote {
-    min-height: 31rem;
-  }
-
-  .writing-page .writing-endnote .writing-hello__inner {
+  .writing-page .writing-article {
     padding-inline: 1.25rem;
   }
 
@@ -499,9 +605,26 @@
     display: none;
   }
 
-  .writing-page :is(.writing-index, .writing-article) {
+  .writing-page .writing-article {
     max-width: none;
     padding: 0;
+  }
+
+  .writing-index-page .writing-index {
+    padding: 0;
+  }
+
+  .writing-index-page :is(.writing-index__header h1, .writing-index__intro, .writing-entry h2, .writing-entry__meta, .writing-entry__topic, .writing-entry__summary) {
+    color: black;
+  }
+
+  .writing-index-page .writing-entry__link {
+    display: none;
+  }
+
+  .writing-index-page .writing-entry {
+    border-color: #999;
+    break-inside: avoid;
   }
 
   .writing-page .article-header {

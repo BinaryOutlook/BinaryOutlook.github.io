@@ -13,6 +13,9 @@ Markdown conversion. The page layout is shared; article outlines are unrestricte
 - `_templates/article.html`: a copyable starter for another article. This is a
   source template, not a published article; its relative paths assume it has been
   copied to `writing/<slug>/index.html`.
+- `_drafts/<slug>/index.html`: unpublished article sources using the same HTML
+  layout. `_config.yml` explicitly excludes this folder from the GitHub Pages
+  build; these drafts have no deployed article URL.
 - `scripts/update-writing-counts.py`: synchronizes the word counts shown below
   dates on the index and article pages.
 
@@ -47,7 +50,12 @@ Markdown conversion. The page layout is shared; article outlines are unrestricte
    decision in the delivery notes. The template includes a commented cover figure
    and sharing metadata, ready to fill in when an image is selected.
 5. Add an entry at the top of `.writing-list` in `writing.html`, following the
-   existing title, date, word count, summary, and link pattern. Give the count
+   existing topic, date, word count, title, summary, and link pattern. Set the
+   entry's `data-topic` (`application`, `model`, `systems` or `interface`,
+   matching the homepage directions, or `open` for open source) and give its
+   visible topic label the matching name; the stripe colour follows from it.
+   Title weight follows position, so the new entry takes the heaviest cut and
+   the older ones step down on their own. Give the count
    span a `data-word-count-for="<slug>"` attribute matching the article folder;
    the article starter already has its own `data-word-count` marker. Preserve the
    animated ending below the list. Keep each listed article linked from the index.
@@ -124,6 +132,31 @@ figure and reopen it after the figure so its caption remains outside the count.
 Run the count updater after changing the article markup. Adding an image to an
 unlisted article does not change its publication status or add it to the index.
 
+## Unpublished drafts
+
+When an article should be committed without appearing on the website, save it at
+`_drafts/<slug>/index.html`. Keep the shared article layout, mark the `<article>`
+with `data-draft`, and label the visible date as a draft date. Omit publication
+metadata and canonical/`og:url` links until publication. A `noindex, nofollow`
+robots meta tag is an additional precaution, not the publication boundary.
+
+The repository uses GitHub Pages' Jekyll branch build from `main` at `/`.
+`_config.yml` excludes `_drafts` from that build. Do not add a draft to the writing
+index, navigation, feeds, or sitemap. Drafts remain visible in the repository;
+this is a website publication control, not repository access control. Preserve
+the exclusion if the deployment method changes.
+
+Preview a draft locally at `http://localhost:8000/_drafts/<slug>/`. The existing
+relative asset paths work at that depth. The count updater scans both `writing/`
+and `_drafts/`, keeping draft counts in sync with their `.article-prose`. Run the
+normal update and `--check` commands for listed articles, unlisted articles, and
+drafts. Drafts require exactly one article count marker and no index marker.
+
+To publish later, move the article to `writing/<slug>/index.html`, remove
+`data-draft` and the draft label, set the publication date and URL metadata, and
+follow either the listed or unlisted workflow. Refresh counts after moving it.
+For a listed article, also remove the draft's robots meta tag.
+
 ## Unlisted articles
 
 To publish an article for direct-URL access without adding it to site navigation:
@@ -148,7 +181,9 @@ its index entry with the matching word-count marker, and refresh the counts.
 
 Site navigation and footer markup are copied with the starter, as they are on
 the existing pages. If these change, update the index, published articles, and
-starter together. Change shared reading styles in `writing.css`; when changing
+starter together. The footer needs `script.js` (its isometric grid canvas) and
+`weight-type.js` (the weighted sign-off and its roar) after it, as the starter
+already has them. Change shared reading styles in `writing.css`; when changing
 that stylesheet, update its version query in those pages and the starter too.
 
 ## Preview and publish

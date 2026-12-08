@@ -435,244 +435,6 @@ if (canvas) {
   });
 }
 
-const footerCanvas = document.querySelector("[data-footer-mesh]");
-
-if (footerCanvas) {
-  const footer = footerCanvas.closest(".site-footer");
-  const context = footerCanvas.getContext("2d");
-  const supportsFinePointer = window.matchMedia(
-    "(hover: hover) and (pointer: fine)"
-  ).matches;
-  let width = 0;
-  let height = 0;
-  let frame = 0;
-  let animationId = null;
-  let resizeId = null;
-  let footerVisible = false;
-  let mesh = [];
-  const pointer = {
-    active: false,
-    x: 0,
-    y: 0,
-    velocityX: 0,
-    velocityY: 0,
-  };
-
-  function buildFooterMesh() {
-    const cellWidth = Math.min(52, Math.max(38, width / 22));
-    const rowHeight = cellWidth * 0.56;
-    const columnCount = Math.ceil(width / cellWidth) + 5;
-    const rowCount = Math.ceil(height / rowHeight) + 5;
-
-    mesh = Array.from({ length: rowCount }, (_, rowIndex) => {
-      const rowOffset = rowIndex % 2 === 0 ? 0 : cellWidth * 0.5;
-      return Array.from({ length: columnCount }, (_, columnIndex) => {
-        const baseX = columnIndex * cellWidth - cellWidth * 2 + rowOffset;
-        const baseY = rowIndex * rowHeight - rowHeight * 2;
-        return {
-          baseX,
-          baseY,
-          x: baseX,
-          y: baseY,
-          velocityX: 0,
-          velocityY: 0,
-        };
-      });
-    });
-  }
-
-  function resizeFooterCanvas() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    const bounds = footerCanvas.getBoundingClientRect();
-    width = Math.max(1, Math.floor(bounds.width));
-    height = Math.max(1, Math.floor(bounds.height));
-    footerCanvas.width = Math.floor(width * ratio);
-    footerCanvas.height = Math.floor(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    buildFooterMesh();
-  }
-
-  function updateFooterMesh() {
-    const influenceRadius = Math.min(180, Math.max(110, width * 0.14));
-
-    mesh.forEach((row) => {
-      row.forEach((point) => {
-        point.velocityX += (point.baseX - point.x) * 0.055;
-        point.velocityY += (point.baseY - point.y) * 0.055;
-
-        if (pointer.active) {
-          const deltaX = pointer.x - point.x;
-          const deltaY = pointer.y - point.y;
-          const distance = Math.hypot(deltaX, deltaY);
-
-          if (distance < influenceRadius) {
-            const safeDistance = Math.max(distance, 0.001);
-            const influence = (1 - distance / influenceRadius) ** 2;
-            const repulsion = influence * 2.25;
-
-            point.velocityX -= (deltaX / safeDistance) * repulsion;
-            point.velocityY -= (deltaY / safeDistance) * repulsion;
-            point.velocityX += pointer.velocityX * influence * 0.08;
-            point.velocityY += pointer.velocityY * influence * 0.08;
-          }
-        }
-
-        point.velocityX *= 0.84;
-        point.velocityY *= 0.84;
-        point.x += point.velocityX;
-        point.y += point.velocityY;
-      });
-    });
-
-    pointer.velocityX *= 0.78;
-    pointer.velocityY *= 0.78;
-  }
-
-  function getFooterPoint(point, rowIndex, columnIndex) {
-    const idleX = Math.sin(frame * 0.012 + rowIndex * 0.5) * 0.45;
-    const idleY = Math.cos(frame * 0.01 + columnIndex * 0.35) * 0.45;
-    return { x: point.x + idleX, y: point.y + idleY };
-  }
-
-  function drawFooterMesh() {
-    context.clearRect(0, 0, width, height);
-    context.beginPath();
-
-    mesh.forEach((row, rowIndex) => {
-      row.forEach((point, columnIndex) => {
-        const from = getFooterPoint(point, rowIndex, columnIndex);
-
-        if (columnIndex < row.length - 1) {
-          const right = getFooterPoint(row[columnIndex + 1], rowIndex, columnIndex + 1);
-          context.moveTo(from.x, from.y);
-          context.lineTo(right.x, right.y);
-        }
-
-        if (rowIndex >= mesh.length - 1) return;
-        const nextRow = mesh[rowIndex + 1];
-        const diagonalIndexes =
-          rowIndex % 2 === 0
-            ? [columnIndex - 1, columnIndex]
-            : [columnIndex, columnIndex + 1];
-
-        diagonalIndexes.forEach((nextColumnIndex) => {
-          const nextPoint = nextRow[nextColumnIndex];
-          if (!nextPoint) return;
-          const to = getFooterPoint(nextPoint, rowIndex + 1, nextColumnIndex);
-          context.moveTo(from.x, from.y);
-          context.lineTo(to.x, to.y);
-        });
-      });
-    });
-
-    context.lineWidth = 1.1;
-    context.strokeStyle = "rgba(126, 61, 43, 0.34)";
-    context.stroke();
-  }
-
-  function drawFooterFrame() {
-    updateFooterMesh();
-    drawFooterMesh();
-    frame += 1;
-  }
-
-  function releaseFooterPointer() {
-    pointer.active = false;
-    pointer.velocityX = 0;
-    pointer.velocityY = 0;
-  }
-
-  function stopFooterAnimation() {
-    if (animationId === null) return;
-    cancelAnimationFrame(animationId);
-    animationId = null;
-  }
-
-  function animateFooterMesh() {
-    animationId = null;
-    if (reduceMotion || !footerVisible || document.hidden) return;
-    drawFooterFrame();
-    animationId = requestAnimationFrame(animateFooterMesh);
-  }
-
-  function startFooterAnimation() {
-    if (reduceMotion || !footerVisible || document.hidden || animationId !== null) {
-      return;
-    }
-    animationId = requestAnimationFrame(animateFooterMesh);
-  }
-
-  resizeFooterCanvas();
-  drawFooterFrame();
-
-  if ("IntersectionObserver" in window) {
-    const footerObserver = new IntersectionObserver(
-      ([entry]) => {
-        footerVisible = entry.isIntersecting;
-        footer?.classList.toggle("is-grid-active", footerVisible);
-        if (footerVisible) {
-          startFooterAnimation();
-        } else {
-          releaseFooterPointer();
-          stopFooterAnimation();
-        }
-      },
-      { rootMargin: "100px 0px" }
-    );
-    footerObserver.observe(footerCanvas);
-  } else {
-    footerVisible = true;
-    footer?.classList.add("is-grid-active");
-    startFooterAnimation();
-  }
-
-  if (footer && supportsFinePointer && !reduceMotion) {
-    footer.addEventListener(
-      "pointermove",
-      (event) => {
-        const bounds = footerCanvas.getBoundingClientRect();
-        const nextX = event.clientX - bounds.left;
-        const nextY = event.clientY - bounds.top;
-
-        if (!pointer.active) {
-          pointer.active = true;
-          pointer.x = nextX;
-          pointer.y = nextY;
-          return;
-        }
-
-        pointer.velocityX = Math.max(-24, Math.min(24, nextX - pointer.x));
-        pointer.velocityY = Math.max(-24, Math.min(24, nextY - pointer.y));
-        pointer.x = nextX;
-        pointer.y = nextY;
-      },
-      { passive: true }
-    );
-    footer.addEventListener("pointerleave", releaseFooterPointer);
-    footer.addEventListener("pointercancel", releaseFooterPointer);
-    window.addEventListener("blur", releaseFooterPointer);
-  }
-
-  window.addEventListener("resize", () => {
-    if (resizeId !== null) cancelAnimationFrame(resizeId);
-    resizeId = requestAnimationFrame(() => {
-      resizeId = null;
-      resizeFooterCanvas();
-      drawFooterFrame();
-      startFooterAnimation();
-    });
-  });
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      releaseFooterPointer();
-      stopFooterAnimation();
-    } else {
-      startFooterAnimation();
-    }
-  });
-}
-
 const directionAccordion = document.querySelector("[data-direction-accordion]");
 
 if (directionAccordion) {
@@ -799,3 +561,275 @@ document.querySelectorAll("[data-copy-email]").forEach((button) => {
   button.classList.add("is-ready");
   button.addEventListener("click", () => copyEmail(button));
 });
+
+// Footer: the band's isometric grid. It rests flat, rises into a hill under a
+// mouse or pen, and ripples outward when the lions roar (weight-type.js sends
+// "wt:roar"). Raised points pick up the site's accent colours and raised
+// facets catch the light. Frames run only while the grid is moving.
+const footerGrid = document.querySelector("[data-footer-grid]");
+const footerGridContext = footerGrid ? footerGrid.getContext("2d") : null;
+
+const footerGridHost = footerGrid ? footerGrid.closest(".site-footer") : null;
+
+if (footerGridHost && footerGridContext) {
+  const footer = footerGridHost;
+  const context = footerGridContext;
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const CELL = 64; // diamond width; its sides run at 30 degrees
+  const ROW = (CELL * Math.tan(Math.PI / 6)) / 2; // vertical step between node rows
+  const HILL = 24; // px the peak rises under the pointer
+  const SPREAD = 2 * 85 * 85; // 2σ² of the hill
+  const RIPPLE = 15; // px the roar's wave front lifts the grid
+  const RIPPLE_WIDTH = 30;
+  const RIPPLE_LIFE = 1600;
+  const LINE_ALPHA = [0.24, 0.34, 0.48, 0.62];
+  const ACCENTS = ["#b3311f", "#1859a8", "#173640"];
+  const hill = { x: 0, y: 0, tx: 0, ty: 0, strength: 0, target: 0 };
+  const pointer = { clientX: 0, clientY: 0 };
+  const ripples = [];
+  let rows = [];
+  let width = 0;
+  let height = 0;
+  let ratio = 1;
+  let raf = 0;
+  let last = 0;
+
+  const densityNow = () => Math.min(window.devicePixelRatio || 1, 2);
+
+  function build() {
+    ratio = densityNow();
+    const bounds = footerGrid.getBoundingClientRect();
+    width = Math.max(1, Math.round(bounds.width));
+    height = Math.max(1, Math.round(bounds.height));
+    footerGrid.width = Math.round(width * ratio);
+    footerGrid.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    // Spare rows below the band, so a raised edge never uncovers a gap.
+    const rowCount = Math.ceil(height / ROW) + 6;
+    const columnCount = Math.ceil(width / CELL) + 3;
+    rows = Array.from({ length: rowCount }, (_, j) => {
+      const offset = j % 2 ? CELL / 2 : 0;
+      return Array.from({ length: columnCount }, (_, i) => ({
+        x: (i - 1) * CELL + offset,
+        y: (j - 2) * ROW,
+        z: 0,
+        tone: (i + j) % 3,
+      }));
+    });
+  }
+
+  // The two nodes a node links to in the row below.
+  function below(j, i) {
+    const left = j % 2 ? i : i - 1;
+    return [rows[j + 1][left], rows[j + 1][left + 1]];
+  }
+
+  function draw() {
+    context.clearRect(0, 0, width, height);
+
+    // Facets: each raised diamond is lit from the upper left.
+    for (let j = 0; j < rows.length - 2; j += 1) {
+      for (let i = 0; i < rows[j].length; i += 1) {
+        const top = rows[j][i];
+        const [left, right] = below(j, i);
+        const bottom = rows[j + 2][i];
+        if (!left || !right || !bottom) continue;
+        if (Math.max(top.z, left.z, right.z, bottom.z) < 0.8) continue;
+        const tilt = (right.z - left.z) * 0.9 + (top.z - bottom.z) * 0.5;
+        const alpha = Math.min(0.22, Math.abs(tilt) * 0.022);
+        if (alpha < 0.01) continue;
+        context.fillStyle = tilt > 0 ? `rgba(255, 249, 232, ${alpha})` : `rgba(126, 61, 43, ${alpha})`;
+        context.beginPath();
+        context.moveTo(top.x, top.y - top.z);
+        context.lineTo(right.x, right.y - right.z);
+        context.lineTo(bottom.x, bottom.y - bottom.z);
+        context.lineTo(left.x, left.y - left.z);
+        context.closePath();
+        context.fill();
+      }
+    }
+
+    // Lines, grouped by height so raised ones draw darker.
+    const paths = LINE_ALPHA.map(() => new Path2D());
+    for (let j = 0; j < rows.length - 1; j += 1) {
+      for (let i = 0; i < rows[j].length; i += 1) {
+        const from = rows[j][i];
+        below(j, i).forEach((to) => {
+          if (!to) return;
+          const z = (from.z + to.z) / 2;
+          const band = z < 1 ? 0 : z < 6 ? 1 : z < 13 ? 2 : 3;
+          paths[band].moveTo(from.x, from.y - from.z);
+          paths[band].lineTo(to.x, to.y - to.z);
+        });
+      }
+    }
+    context.lineWidth = 1.1;
+    paths.forEach((path, band) => {
+      context.strokeStyle = `rgba(126, 61, 43, ${LINE_ALPHA[band]})`;
+      context.stroke(path);
+    });
+
+    // Raised points: red circles, blue squares, slate circles.
+    rows.forEach((row) => {
+      row.forEach((node) => {
+        if (node.z < 5) return;
+        const size = Math.min(4.5, 1 + node.z * 0.16);
+        context.globalAlpha = Math.min(1, (node.z - 5) / 9);
+        context.fillStyle = ACCENTS[node.tone];
+        const y = node.y - node.z;
+        if (node.tone === 1) {
+          context.fillRect(node.x - size, y - size, size * 2, size * 2);
+        } else {
+          context.beginPath();
+          context.arc(node.x, y, size, 0, Math.PI * 2);
+          context.fill();
+        }
+      });
+    });
+    context.globalAlpha = 1;
+  }
+
+  function frame(now) {
+    raf = 0;
+    const dt = last ? Math.min(64, now - last) : 16;
+    last = now;
+    // Catch a density change the media query missed before drawing at it.
+    if (densityNow() !== ratio) build();
+
+    hill.strength += (hill.target - hill.strength) * (1 - Math.exp(-dt / (hill.target ? 160 : 420)));
+    if (Math.abs(hill.target - hill.strength) < 0.005) hill.strength = hill.target;
+    const follow = 1 - Math.exp(-dt / 90);
+    hill.x += (hill.tx - hill.x) * follow;
+    hill.y += (hill.ty - hill.y) * follow;
+    const hillMoving =
+      hill.strength !== hill.target ||
+      (hill.strength > 0 && Math.hypot(hill.tx - hill.x, hill.ty - hill.y) > 0.3);
+
+    for (let k = ripples.length - 1; k >= 0; k -= 1) {
+      if (now - ripples[k].start > RIPPLE_LIFE) ripples.splice(k, 1);
+    }
+    const waves = ripples.map((ripple) => {
+      const age = Math.max(0, now - ripple.start);
+      return { x: ripple.x, y: ripple.y, radius: age * ripple.speed, lift: RIPPLE * Math.exp(-age / 650) };
+    });
+
+    rows.forEach((row) => {
+      row.forEach((node) => {
+        let z = 0;
+        if (hill.strength > 0) {
+          const dx = node.x - hill.x;
+          const dy = node.y - hill.y;
+          z += HILL * hill.strength * Math.exp(-(dx * dx + dy * dy) / SPREAD);
+        }
+        waves.forEach((wave) => {
+          const off = Math.hypot(node.x - wave.x, node.y - wave.y) - wave.radius;
+          if (Math.abs(off) < RIPPLE_WIDTH * 3) {
+            z += wave.lift * Math.exp(-(off * off) / (RIPPLE_WIDTH * RIPPLE_WIDTH));
+          }
+        });
+        node.z = z;
+      });
+    });
+
+    draw();
+    if (hillMoving || ripples.length) {
+      schedule();
+    } else {
+      last = 0;
+    }
+  }
+
+  function schedule() {
+    if (!raf) raf = window.requestAnimationFrame(frame);
+  }
+
+  function settle() {
+    hill.target = 0;
+    schedule();
+  }
+
+  // The hill sits under the pointer in the canvas's own coordinates.
+  function aim() {
+    const bounds = footerGrid.getBoundingClientRect();
+    hill.tx = pointer.clientX - bounds.left;
+    hill.ty = pointer.clientY - bounds.top;
+  }
+
+  footer.addEventListener(
+    "pointermove",
+    (event) => {
+      if (event.pointerType === "touch" || motionQuery.matches) return;
+      pointer.clientX = event.clientX;
+      pointer.clientY = event.clientY;
+      aim();
+      if (hill.strength === 0) {
+        hill.x = hill.tx;
+        hill.y = hill.ty;
+      }
+      hill.target = 1;
+      schedule();
+    },
+    { passive: true }
+  );
+  footer.addEventListener("pointerleave", settle);
+  window.addEventListener("blur", settle);
+
+  // Scrolling slides the footer under a resting pointer; keep the hill on it.
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (hill.target !== 1) return;
+      aim();
+      schedule();
+    },
+    { passive: true }
+  );
+
+  footer.addEventListener("wt:roar", (event) => {
+    if (motionQuery.matches) return;
+    const bounds = footerGrid.getBoundingClientRect();
+    ripples.push({
+      x: event.detail.x - bounds.left,
+      y: event.detail.y - bounds.top,
+      speed: event.detail.speed,
+      start: window.performance.now(),
+    });
+    schedule();
+  });
+
+  const onMotionChange = () => {
+    if (!motionQuery.matches) return;
+    hill.target = 0;
+    hill.strength = 0;
+    ripples.length = 0;
+    rows.forEach((row) => row.forEach((node) => (node.z = 0)));
+    draw();
+  };
+  if (motionQuery.addEventListener) motionQuery.addEventListener("change", onMotionChange);
+
+  const rebuild = () => {
+    build();
+    draw();
+  };
+  rebuild();
+  footer.classList.add("has-grid");
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(rebuild).observe(footer);
+  } else {
+    window.addEventListener("resize", rebuild);
+  }
+
+  // A move to a screen of another pixel density changes no size, so redraw
+  // at the new density when it happens.
+  const watchDensity = () => {
+    const query = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    const onChange = () => {
+      if (query.removeEventListener) query.removeEventListener("change", onChange);
+      rebuild();
+      watchDensity();
+    };
+    if (query.addEventListener) query.addEventListener("change", onChange);
+  };
+  watchDensity();
+}

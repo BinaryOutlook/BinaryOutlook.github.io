@@ -43,10 +43,17 @@
     <script>
       document.documentElement.classList.add("js-enabled");
     </script>
-    <link rel="stylesheet" href="./styles.css?v=20260828-1" />
-    <link rel="stylesheet" href="./writing.css?v=20260921-2" />
+    <link rel="stylesheet" href="./styles.css?v=20261208-2" />
+    <link
+      rel="preload"
+      href="./assets/fonts/nunito-var-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./writing.css?v=20261208-1" />
   </head>
-  <body class="writing-page">
+  <body class="writing-page writing-index-page">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" data-header>
@@ -79,6 +86,7 @@
           <a href="./index.html#direction">Direction</a>
           <a href="./index.html#projects">Projects</a>
           <a class="is-active" href="./writing.html" aria-current="page">Writing</a>
+          <a href="./ignition.html">Ignition</a>
           <a
             href="https://github.com/BinaryOutlook"
             target="_blank"
@@ -95,22 +103,48 @@
     <main id="main">
       <section class="writing-index" id="top" aria-labelledby="writing-title">
         <header class="writing-index__header">
-          <p class="eyebrow">Binary Outlook</p>
-          <h1 id="writing-title">Writing</h1>
+          <h1 id="writing-title" data-wt data-wt-ignite data-wt-glow>Writing</h1>
           <p class="writing-index__intro">
             On software, freedom, and the experience of building things.
+            The newer an essay, the heavier its title.
           </p>
         </header>
 
-        <ol class="writing-list" aria-label="Published writing">
-          <li class="writing-entry">
+        <!--
+          Newest first. Title weight follows position (see writing.css), so a
+          new entry at the top takes the heaviest cut and the rest step down.
+          data-topic sets the stripe colour: application, model, systems and
+          interface follow the homepage directions; open is for open source.
+        -->
+        <ol class="writing-list" aria-label="Published writing" data-wt-ignite data-wt-room="200">
+          <li class="writing-entry" data-topic="open" data-wt-lift="180">
             <p class="writing-entry__meta">
+              <span class="writing-entry__topic">Open source</span>
+              <time datetime="2026-10-14">14 October 2026</time>
+              <span class="writing-entry__word-count" data-word-count-for="free-until-further-notice">889 words</span>
+            </p>
+            <div class="writing-entry__content">
+              <h2>
+                <a href="./writing/free-until-further-notice/" data-wt>Free Until Further Notice</a>
+              </h2>
+              <p class="writing-entry__summary">
+                Why I hesitate to give a project my evenings, and what I want
+                the freedom to carry software forward to mean.
+              </p>
+              <a class="writing-entry__link" href="./writing/free-until-further-notice/">
+                Read the essay <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </li>
+          <li class="writing-entry" data-topic="application" data-wt-lift="180">
+            <p class="writing-entry__meta">
+              <span class="writing-entry__topic">Application</span>
               <time datetime="2026-10-07">7 October 2026</time>
               <span class="writing-entry__word-count" data-word-count-for="screen-science-but-for-whom">1,018 words</span>
             </p>
             <div class="writing-entry__content">
               <h2>
-                <a href="./writing/screen-science-but-for-whom/">Screen Science, but for Whom?</a>
+                <a href="./writing/screen-science-but-for-whom/" data-wt>Screen Science, but for Whom?</a>
               </h2>
               <p class="writing-entry__summary">
                 From Sabre’s flight rankings to AI answers shaped by our context,
@@ -121,14 +155,15 @@
               </a>
             </div>
           </li>
-          <li class="writing-entry">
+          <li class="writing-entry" data-topic="open" data-wt-lift="180">
             <p class="writing-entry__meta">
+              <span class="writing-entry__topic">Open source</span>
               <time datetime="2026-09-22">22 September 2026</time>
               <span class="writing-entry__word-count" data-word-count-for="a-weird-way-into-open-source">807 words</span>
             </p>
             <div class="writing-entry__content">
               <h2>
-                <a href="./writing/a-weird-way-into-open-source/">A Weird Way into Open Source</a>
+                <a href="./writing/a-weird-way-into-open-source/" data-wt>A Weird Way into Open Source</a>
               </h2>
               <p class="writing-entry__summary">
                 How a school service requirement, small documentation edits,
@@ -139,14 +174,15 @@
               </a>
             </div>
           </li>
-          <li class="writing-entry">
+          <li class="writing-entry" data-topic="open" data-wt-lift="180">
             <p class="writing-entry__meta">
+              <span class="writing-entry__topic">Open source</span>
               <time datetime="2026-09-21">21 September 2026</time>
               <span class="writing-entry__word-count" data-word-count-for="in-search-of-the-free-and-free">820 words</span>
             </p>
             <div class="writing-entry__content">
               <h2>
-                <a href="./writing/in-search-of-the-free-and-free/">In Search of the Free and Free</a>
+                <a href="./writing/in-search-of-the-free-and-free/" data-wt>In Search of the Free and Free</a>
               </h2>
               <p class="writing-entry__summary">
                 Reflections on software freedom, the bazaar, and carrying the
@@ -167,8 +203,7 @@
           data-writing-contours
         ></canvas>
         <div class="writing-hello__inner reveal">
-          <p class="eyebrow">Until next time</p>
-          <h2 id="writing-end-title">That’s all<br />for now.</h2>
+          <h2 id="writing-end-title" data-wt data-wt-glow>That’s all for now.</h2>
           <p class="writing-hello__lede">
             More words will find their way here—hopefully soon. Until then,
             thank you for reading. Come back another time.
@@ -182,16 +217,22 @@
     </main>
 
     <footer class="site-footer">
-      <canvas class="footer-mesh-canvas" aria-hidden="true" data-footer-mesh></canvas>
-      <a class="footer-brand" href="#top" aria-label="Back to the top of Binary Outlook">
-        <img src="./assets/brand/favicon-lion-180.png" alt="" width="44" height="44" />
-        <strong>Binary Outlook</strong>
-      </a>
-      <p class="footer-slogan">Proudly Lions</p>
-      <p class="footer-copyright">&copy; 2026 Binary Outlook</p>
+      <canvas class="footer-grid" aria-hidden="true" data-footer-grid></canvas>
+      <p class="footer-slogan" data-wt-ignite data-wt-glow data-wt-room="300">
+        <span class="footer-slogan__soft" data-wt>Proudly</span>
+        <span class="footer-slogan__loud" data-wt data-wt-roar>Lions</span>
+      </p>
+      <div class="footer-base">
+        <a class="footer-brand" href="#top" aria-label="Back to the top of Binary Outlook">
+          <img src="./assets/brand/favicon-lion-180.png" alt="" width="40" height="40" />
+          <strong>Binary Outlook</strong>
+        </a>
+        <p class="footer-copyright">&copy; 2026 Binary Outlook</p>
+      </div>
     </footer>
 
-    <script src="./script.js?v=20260828-1"></script>
-    <script src="./writing-contours.js?v=20260827-1"></script>
+    <script src="./script.js?v=20261208-2"></script>
+    <script src="./weight-type.js?v=20261208-2"></script>
+    <script src="./writing-contours.js?v=20261207-2"></script>
   </body>
 </html>
