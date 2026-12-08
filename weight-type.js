@@ -19,8 +19,15 @@
                        or tapped: a weight wave runs out from it through the
                        scope's letters at ROAR_SPEED, and the element carries
                        .is-roaring meanwhile so CSS can draw the matching ring.
+                       It also dispatches a bubbling "wt:roar" event carrying
+                       its centre (client px) and speed.
   Letters near a mouse or pen swell. Nothing moves on its own after the
   entrance, so frames only run while something is changing.
+
+  The words stay in the page once, as a transparent text layer stacked over
+  the letters (see .wt-text in styles.css). Selecting, copying, find-in-page
+  and screen readers all meet that plain text; the animated letters are drawn
+  by CSS from data-c and hidden from assistive technology.
 */
 (() => {
   "use strict";
@@ -94,22 +101,25 @@
     const room = (roomHost && parseFloat(roomHost.dataset.wtRoom)) || ROOM;
 
     const label = document.createElement("span");
-    label.className = "wt-sr";
+    label.className = "wt-text";
     label.textContent = text;
 
+    // The text layer rides inside the row of letters, positioned over it, so
+    // the row sits in its line exactly as it would alone.
     const glyphs = document.createElement("span");
     glyphs.className = "wt-glyphs";
-    glyphs.setAttribute("aria-hidden", "true");
+    glyphs.appendChild(label);
 
     const word = { target, glyphs, base, parts: [], letters: [] };
 
     text.split(" ").forEach((chunk) => {
       const part = document.createElement("span");
       part.className = "wt-part";
+      part.setAttribute("aria-hidden", "true");
       Array.from(chunk).forEach((character) => {
         const element = document.createElement("span");
         element.className = "wt-l";
-        element.textContent = character;
+        element.dataset.c = character;
         part.appendChild(element);
 
         const letter = {
@@ -140,7 +150,8 @@
 
     words.push(word);
     target.textContent = "";
-    target.append(label, glyphs);
+    target.classList.add("wt-split");
+    target.append(glyphs);
   }
 
   // Write each letter's resting state now, so the first paint already shows
@@ -278,6 +289,13 @@
     void element.offsetWidth;
     element.classList.add("is-roaring");
     roarer.timer = window.setTimeout(() => element.classList.remove("is-roaring"), ROAR_RING);
+    // Let the page answer too (the footer grid ripples from here).
+    element.dispatchEvent(
+      new CustomEvent("wt:roar", {
+        bubbles: true,
+        detail: { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, speed: ROAR_SPEED },
+      })
+    );
     schedule();
   }
 

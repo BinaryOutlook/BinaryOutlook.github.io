@@ -51,11 +51,11 @@ Markdown conversion. The page layout is shared; article outlines are unrestricte
    and sharing metadata, ready to fill in when an image is selected.
 5. Add an entry at the top of `.writing-list` in `writing.html`, following the
    existing topic, date, word count, title, summary, and link pattern. Set the
-   entry's `data-topic` (`application`, `model`, `systems` or `interface`, matching
-   the homepage directions, or `open` for open source) and give its visible topic
-   label the matching name; the stripe colour follows from it. Title weight follows position, so
-   the new entry takes the heaviest cut and the older ones step down on their
-   own. Give the count
+   entry's `data-topic` (`application`, `model`, `systems` or `interface`,
+   matching the homepage directions, or `open` for open source) and give its
+   visible topic label the matching name; the stripe colour follows from it.
+   Title weight follows position, so the new entry takes the heaviest cut and
+   the older ones step down on their own. Give the count
    span a `data-word-count-for="<slug>"` attribute matching the article folder;
    the article starter already has its own `data-word-count` marker. Preserve the
    animated ending below the list. Keep each listed article linked from the index.
@@ -181,7 +181,9 @@ its index entry with the matching word-count marker, and refresh the counts.
 
 Site navigation and footer markup are copied with the starter, as they are on
 the existing pages. If these change, update the index, published articles, and
-starter together. Change shared reading styles in `writing.css`; when changing
+starter together. The footer needs `script.js` (its isometric grid canvas) and
+`weight-type.js` (the weighted sign-off and its roar) after it, as the starter
+already has them. Change shared reading styles in `writing.css`; when changing
 that stylesheet, update its version query in those pages and the starter too.
 
 ## Preview and publish
